@@ -39,7 +39,7 @@ button[disabled]{opacity:.6;cursor:wait}
 </form>
 <script>
 {
-const SALT='fe5d3b2c4c3bd173c95dcd55a7579263',ITER=310000,MAN='53bdda1f16d1b8b5',CHECK='2b31072afaf69aca077aea2a36f02911390da212c6ff041c0c8e4347bf560a0bd18f35f31d150dd7',KEYNAME='ts-key-'+SALT.slice(0,8);
+const SALT='68f2422fd913f9a7c607266817ed26f7',ITER=310000,MAN='31dd7a238db8de50',CHECK='0e0d295eca465e319422c71e807f193a2811c2dd1cb898d92795ac4079e1222541a867f103208f27',KEYNAME='ts-key-'+SALT.slice(0,8);
 const hex=h=>new Uint8Array(h.match(/../g).map(x=>parseInt(x,16)));
 const b64=u=>btoa(String.fromCharCode(...u)),unb64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
 const TYPES={ttf:'font/ttf',webp:'image/webp',png:'image/png',jpg:'image/jpeg',js:'text/javascript',json:'application/json'};
