@@ -5,7 +5,11 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
 <meta name="referrer" content="no-referrer">
-<title>Tarek Show</title>
+<title>استوديو طارق شو</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#062a52">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <style>
 :root{color-scheme:dark}
 *{box-sizing:border-box}
@@ -25,6 +29,7 @@ button[disabled]{opacity:.6;cursor:wait}
 </head>
 <body>
 <form id="f" autocomplete="on">
+  <img src="icon-192.png" alt="" width="72" height="72" style="border-radius:18px;display:block;margin:0 0 12px">
   <h1>استوديو طارق شو</h1>
   <p>الصفحة دي محمية. اكتب الباسورد عشان تفتحها.</p>
   <input id="pw" type="password" autocomplete="current-password" aria-label="الباسورد" required>
@@ -34,7 +39,7 @@ button[disabled]{opacity:.6;cursor:wait}
 </form>
 <script>
 {
-const SALT='f2d6af16684f91ba5d9beb24f083bc6d',ITER=310000,MAN='cc9e04b590bebb10',CHECK='c53feaffea6c3a694be9b10e13f556e72720b6919c02049b2385e204e57592e16c0b4156b7313747',KEYNAME='ts-key-'+SALT.slice(0,8);
+const SALT='fe5d3b2c4c3bd173c95dcd55a7579263',ITER=310000,MAN='53bdda1f16d1b8b5',CHECK='2b31072afaf69aca077aea2a36f02911390da212c6ff041c0c8e4347bf560a0bd18f35f31d150dd7',KEYNAME='ts-key-'+SALT.slice(0,8);
 const hex=h=>new Uint8Array(h.match(/../g).map(x=>parseInt(x,16)));
 const b64=u=>btoa(String.fromCharCode(...u)),unb64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
 const TYPES={ttf:'font/ttf',webp:'image/webp',png:'image/png',jpg:'image/jpeg',js:'text/javascript',json:'application/json'};
@@ -49,8 +54,9 @@ async function open(key){
   const urls={};for(const p of Object.keys(idx)){if(p==='app')continue;const ext=p.split('.').pop();urls[p]=URL.createObjectURL(new Blob([part(p)],{type:TYPES[ext]||'application/octet-stream'}))}
   let html=new TextDecoder().decode(part('app'));
   for(const[p,u]of Object.entries(urls))html=html.split(p).join(u);
-  html=html.replace('<head>','<head><meta name="robots" content="noindex, nofollow, noarchive">');
+  html=html.replace('<head>','<head><meta name="robots" content="noindex, nofollow, noarchive"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#062a52"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">');
   document.open();document.write(html);document.close()}
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();window.__bip=e});if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 const err=s=>document.getElementById('err').textContent=s;
 document.getElementById('f').addEventListener('submit',async e=>{e.preventDefault();const b=document.getElementById('go');b.disabled=true;err('');b.textContent='بيفتح...';
   try{const key=await derive(document.getElementById('pw').value);await dec(key,hex(CHECK));
