@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://ai-digital-team.github.io/almanassa/sitemap.xml

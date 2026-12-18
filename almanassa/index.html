@@ -1,353 +1,82 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="ar" dir="rtl" data-root="">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>المنصّة مع تركي العجمة – كل الحلقات</title>
-<meta name="description" content="كل حلقات برنامج المنصّة مع تركي العجمة في مكان واحد، من القناة الرسمية على يوتيوب.">
+<title>المنصّة مع تركي العجمة: كل الحلقات</title>
+<meta name="description" content="كل حلقات برنامج المنصّة مع تركي العجمة في موقع واحد، تُشاهد من القناة الرسمية على يوتيوب.">
+<link rel="canonical" href="https://ai-digital-team.github.io/almanassa/">
 <meta property="og:type" content="website">
-<meta property="og:title" content="المنصّة مع تركي العجمة">
-<meta property="og:description" content="كل الحلقات في مكان واحد. شاهد من القناة الرسمية على يوتيوب.">
+<meta property="og:site_name" content="المنصّة مع تركي العجمة">
+<meta property="og:title" content="المنصّة مع تركي العجمة: كل الحلقات">
+<meta property="og:description" content="كل حلقات برنامج المنصّة مع تركي العجمة في موقع واحد، تُشاهد من القناة الرسمية على يوتيوب.">
 <meta property="og:image" content="https://ai-digital-team.github.io/almanassa/assets/og.jpg">
 <meta property="og:url" content="https://ai-digital-team.github.io/almanassa/">
+<meta property="og:locale" content="ar_SA">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#070a08">
 <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://www.youtube.com">
 <link rel="preconnect" href="https://i.ytimg.com">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@500;700;800;900&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
-<script async src="https://www.youtube.com/iframe_api"></script>
-<style>
-:root{
-  --bg:#070a08;--pitch:#0c130e;--panel:#111a14;--panel2:#16211a;
-  --line:rgba(241,233,214,.1);--line2:rgba(241,233,214,.18);
-  --ivory:#f1e9d6;--ink:#ece8df;--mut:#98a399;--dim:#6c766e;
-  --gold:#d4ae62;--gold2:#f6dc9b;--gold3:#9c7a35;--red:#d0102b;
-  --r:18px;--max:1320px;
-  --disp:'Alexandria','IBM Plex Sans Arabic',sans-serif;
-  --body:'IBM Plex Sans Arabic',system-ui,sans-serif;
-  --gold-grad:linear-gradient(180deg,#fff3cf 0%,#f0d38c 38%,#c99a45 62%,#f4dc9e 100%);
-}
-*{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:84px}
-body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.65 var(--body);overflow-x:clip;-webkit-font-smoothing:antialiased}
-img{display:block;max-width:100%}
-a{color:inherit;text-decoration:none}
-button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
-:focus-visible{outline:2px solid var(--gold2);outline-offset:3px;border-radius:8px}
-[hidden]{display:none!important}
-.wrap{max-width:var(--max);margin:0 auto;padding:0 28px}
-@media(max-width:700px){.wrap{padding:0 16px}}
+<link rel="stylesheet" href="assets/site.css?v=5">
 
-/* خلفية: عشب الملعب الخفيف */
-body::before{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;
-  background:
-   radial-gradient(1200px 600px at 80% -10%,rgba(212,174,98,.08),transparent 60%),
-   repeating-linear-gradient(90deg,rgba(255,255,255,.012) 0 90px,transparent 90px 180px),
-   var(--bg)}
-
-/* ===== الهيدر ===== */
-.nav{background:rgba(7,10,8,.88);backdrop-filter:blur(16px) saturate(1.3);border-color:var(--line)!important;position:fixed;top:0;inset-inline:0;z-index:50;transition:background .35s,border-color .35s,backdrop-filter .35s;border-bottom:1px solid transparent;padding-top:env(safe-area-inset-top)}
-.nav.solid{background:rgba(7,10,8,.78);backdrop-filter:blur(16px) saturate(1.3);border-color:var(--line)}
-.nav .wrap{display:flex;align-items:center;gap:28px;height:70px}
-.logo{display:block;flex:none}
-.logo img{height:46px;width:auto;filter:drop-shadow(0 3px 6px rgba(0,0,0,.55));transition:transform .3s cubic-bezier(.3,1.5,.5,1)}
-.logo:hover img{transform:scale(1.04)}
-@media(max-width:700px){.logo img{height:38px}}
-.links{display:flex;gap:4px;margin-inline-start:auto}
-.links a{padding:8px 14px;border-radius:999px;color:var(--mut);font-weight:600;font-size:14px;transition:color .2s,background .2s}
-.links a:hover{color:var(--ivory);background:rgba(255,255,255,.06)}
-@media(max-width:860px){.links{display:none}.nav .wrap{justify-content:space-between}}
-
-.snd{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;color:var(--mut);border:1px solid var(--line);background:rgba(255,255,255,.04);transition:color .2s,background .2s}
-.snd:hover{color:var(--ivory);background:rgba(255,255,255,.09)}
-.snd .x{display:none}.snd[aria-pressed=false] .x{display:block}.snd[aria-pressed=false] .w{display:none}
-@media(max-width:860px){.snd{margin-inline-start:auto;margin-inline-end:8px}}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:48px;padding:0 24px;border-radius:999px;font:700 15px var(--body);white-space:nowrap;transition:transform .25s cubic-bezier(.3,1.5,.5,1),box-shadow .25s,background .2s}
-.btn:active{transform:scale(.95)}
-.btn.gold{background:var(--gold-grad);color:#1b1407;box-shadow:0 10px 30px -10px rgba(212,174,98,.7),inset 0 1px 0 rgba(255,255,255,.6)}
-.btn.gold:hover{transform:translateY(-2px);box-shadow:0 16px 40px -12px rgba(212,174,98,.9),inset 0 1px 0 rgba(255,255,255,.6)}
-.btn.ghost{background:rgba(255,255,255,.07);border:1px solid var(--line2);color:var(--ivory);backdrop-filter:blur(8px)}
-.btn.ghost:hover{background:rgba(255,255,255,.12)}
-.btn.sm{height:40px;padding:0 18px;font-size:14px}
-.btn.red{background:var(--red);color:#fff}
-.btn.red:hover{transform:translateY(-2px);box-shadow:0 12px 30px -12px rgba(208,16,43,.9)}
-
-/* ===== الهيرو ===== */
-.hero{position:relative;padding-top:calc(70px + env(safe-area-inset-top));isolation:isolate}
-.hero .bg{position:relative;max-width:1731px;margin:0 auto;overflow:hidden}
-.hero .bg img{width:100%;height:auto;aspect-ratio:1731/909;display:block}
-.hero .bg::after{content:'';position:absolute;inset:0;pointer-events:none;z-index:2;background:linear-gradient(180deg,rgba(7,10,8,.35) 0%,transparent 9%,transparent 66%,rgba(7,10,8,.55) 84%,var(--bg) 100%)}
-.hero .bg img{-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 2.5%,#000 97.5%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 2.5%,#000 97.5%,transparent 100%)}
-.hero::after{content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(60% 50% at 50% 55%,rgba(212,174,98,.10),transparent 70%)}
-.hcopy{position:relative;z-index:3;margin-top:-64px}
-.hero .bg::before{content:'';position:absolute;inset:0;box-shadow:inset 0 0 0 1px rgba(255,255,255,.03);pointer-events:none;z-index:1}
-
-/* أضواء الملعب */
-.lights{position:absolute;inset:0;z-index:1;pointer-events:none;mix-blend-mode:screen;overflow:hidden;opacity:.7}
-.lights i{position:absolute;width:280px;height:280px;border-radius:50%;background:radial-gradient(closest-side,rgba(255,245,215,.55),rgba(255,236,190,.12) 45%,transparent);animation:flick 5s ease-in-out infinite}
-.lights i:nth-child(2){top:-2%;right:46.5%;width:18%;height:auto;aspect-ratio:1;transform:translate(50%,0)}
-.lights i:nth-child(3){top:1%;right:12.5%;width:16%;height:auto;aspect-ratio:1;transform:translate(50%,0);animation-delay:1.7s}
-.lights .beam{position:absolute;top:-10%;right:30%;width:38%;height:130%;border-radius:0;background:linear-gradient(180deg,rgba(255,240,200,.14),transparent 70%);transform:rotate(-24deg);transform-origin:top;filter:blur(18px);animation:sweep 9s ease-in-out infinite alternate}
-@keyframes flick{0%,100%{opacity:.75}45%{opacity:1}50%{opacity:.6}55%{opacity:1}}
-@keyframes sweep{to{transform:rotate(14deg)}}
-.hcopy{width:100%;padding-top:22px}
-.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.hcopy .cta{align-items:center}
-.kicker{display:inline-flex;align-items:center;gap:10px;padding:7px 14px 7px 16px;border-radius:999px;background:rgba(7,10,8,.55);border:1px solid var(--line2);backdrop-filter:blur(10px);font-weight:600;font-size:13px;color:var(--ivory)}
-.live{width:8px;height:8px;border-radius:50%;background:var(--red);box-shadow:0 0 0 0 rgba(208,16,43,.7);animation:ping 1.8s infinite}
-@keyframes ping{70%{box-shadow:0 0 0 10px rgba(208,16,43,0)}100%{box-shadow:0 0 0 0 rgba(208,16,43,0)}}
-.cta{display:flex;flex-wrap:wrap;gap:12px}
-@media(max-width:760px){
-  .hcopy{padding-top:16px;margin-top:-26px}
-  .hero{padding-top:calc(62px + env(safe-area-inset-top))}
-}
-
-/* ===== لوحة النتائج ===== */
-.board{position:relative;z-index:3;margin-top:22px}
-@media(max-width:760px){.board{margin-top:0}}
-.score{display:grid;grid-template-columns:repeat(4,1fr);border-radius:22px;overflow:hidden;border:1px solid var(--line2);background:linear-gradient(180deg,rgba(22,33,26,.92),rgba(12,19,14,.95));backdrop-filter:blur(14px);box-shadow:0 30px 80px -30px #000}
-.score>div{position:relative;padding:22px 24px}
-.score>div+div{border-inline-start:1px solid var(--line)}
-.score b{display:block;font:800 clamp(24px,3vw,38px)/1.1 var(--disp);font-variant-numeric:tabular-nums;background:var(--gold-grad);-webkit-background-clip:text;background-clip:text;color:transparent;direction:ltr;text-align:right}
-.score span{color:var(--mut);font-size:13px;font-weight:600}
-.score b.ticking{filter:drop-shadow(0 0 14px rgba(246,220,155,.45))}
-.score>div::after{content:'';position:absolute;inset:0;background:radial-gradient(circle,rgba(255,255,255,.05) 1px,transparent 1.4px) 0 0/6px 6px;pointer-events:none}
-@media(max-width:760px){.score{grid-template-columns:1fr 1fr}.score>div:nth-child(3){border-inline-start:0}.score>div:nth-child(n+3){border-top:1px solid var(--line)}.score>div{padding:16px}}
-
-/* ===== عناوين الأقسام ===== */
-section.block{padding-top:72px}
-.sh{display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:14px;margin-bottom:24px}
-.sh .t small{display:flex;align-items:center;gap:8px;color:var(--gold);font-weight:700;font-size:12px;letter-spacing:1px;margin-bottom:6px}
-.sh .t small::before{content:'';width:22px;height:2px;background:var(--gold);border-radius:2px}
-.sh h2{margin:0;font:800 clamp(24px,3vw,36px)/1.2 var(--disp);color:var(--ivory)}
-
-/* ===== المشغّل ===== */
-.stagebox{display:grid;grid-template-columns:minmax(0,1fr) 390px;gap:22px;align-items:start}
-@media(max-width:1060px){.stagebox{grid-template-columns:minmax(0,1fr)}}
-.screen{position:relative;border-radius:var(--r);padding:1px;background:linear-gradient(140deg,rgba(246,220,155,.6),rgba(246,220,155,.05) 40%,rgba(246,220,155,.35));box-shadow:0 40px 90px -40px rgba(0,0,0,.9),0 0 120px -50px rgba(212,174,98,.45)}
-.player{position:relative;aspect-ratio:16/9;border-radius:calc(var(--r) - 1px);overflow:hidden;background:#000}
-.player #yt,.player iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
-.ph{position:absolute;inset:0;display:grid;place-items:center;background:#000 center/cover;cursor:pointer}
-.ph::before{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.1),rgba(0,0,0,.65))}
-.ph .pbtn{position:relative;width:86px;height:86px;border-radius:50%;display:grid;place-items:center;background:var(--gold-grad);box-shadow:0 0 0 12px rgba(246,220,155,.15),0 20px 50px rgba(0,0,0,.6);transition:transform .3s cubic-bezier(.3,1.6,.5,1)}
-.ph:hover .pbtn{transform:scale(1.08)}
-.ph .note{position:absolute;bottom:14px;inset-inline:16px;color:#d9d9d9;font-size:12px;text-align:center}
-.now{margin-top:18px}
-.now .meta{display:flex;flex-wrap:wrap;gap:8px 16px;color:var(--mut);font-size:13px;margin-bottom:4px}
-.now .meta b{color:var(--gold2);font-weight:700}
-.now h3{margin:0 0 14px;font:800 clamp(19px,2vw,24px)/1.4 var(--disp);color:var(--ivory)}
-.acts{display:flex;flex-wrap:wrap;gap:8px}
-.chip{display:inline-flex;align-items:center;gap:7px;height:38px;padding:0 15px;border-radius:999px;background:var(--panel2);border:1px solid var(--line);font-weight:600;font-size:13.5px;color:var(--ink);transition:background .2s,border-color .2s,transform .2s}
-.chip:hover{background:#1d2a21;border-color:var(--line2)}
-.chip:active{transform:scale(.95)}
-.chip[aria-pressed=true],.chip.on{background:var(--ivory);color:#111;border-color:var(--ivory)}
-.acts .chip.picked{background:linear-gradient(180deg,rgba(246,220,155,.22),rgba(212,174,98,.12));border-color:var(--gold);color:var(--gold2);box-shadow:0 0 0 3px rgba(212,174,98,.16),0 8px 22px -10px rgba(212,174,98,.7)}
-.acts .chip:disabled{opacity:.4;cursor:default}
-.chip svg{width:17px;height:17px}
-
-/* قائمة جنب المشغّل */
-.queue{border-radius:var(--r);border:1px solid var(--line);background:var(--panel);display:flex;flex-direction:column;max-height:min(680px,82vh);overflow:hidden}
-@media(max-width:1060px){.queue{max-height:520px}}
-.qh{padding:16px 18px 12px;border-bottom:1px solid var(--line);background:linear-gradient(180deg,var(--panel2),var(--panel))}
-.qh b{font:800 17px var(--disp);color:var(--ivory)}
-.qh .m{color:var(--mut);font-size:12.5px;margin-top:2px}
-.prog{height:3px;background:rgba(255,255,255,.08);border-radius:3px;margin-top:10px;overflow:hidden}
-.prog i{display:block;height:100%;width:0;background:var(--gold);transition:width .5s}
-.ql{overflow-y:auto;padding:6px;scrollbar-width:thin;scrollbar-color:#2a372e transparent}
-.qi{display:flex;align-items:center;gap:10px;width:100%;padding:7px;border-radius:12px;text-align:right;transition:background .2s}
-.qi:hover{background:rgba(255,255,255,.04)}
-.qi[aria-current=true]{background:linear-gradient(90deg,rgba(212,174,98,.06),rgba(212,174,98,.16))}
-.qi .n{width:22px;flex:none;text-align:center;color:var(--dim);font-size:12px;font-weight:700}
-.qi[aria-current=true] .n{color:var(--gold2)}
-.th{position:relative;display:block;flex:none;width:124px;aspect-ratio:16/9;border-radius:9px;overflow:hidden;background:#1a241d}
-.th img{width:100%;height:100%;object-fit:cover;transition:transform .4s}
-.qi:hover .th img{transform:scale(1.08)}
-.th .du{position:absolute;bottom:5px;left:5px;padding:1px 6px;border-radius:5px;background:rgba(0,0,0,.82);font-size:11px;font-weight:600;direction:ltr}
-.th .pb{position:absolute;bottom:0;right:0;height:3px;background:var(--red)}
-.qi .tt{font-weight:600;font-size:13.5px;line-height:1.45;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.qi .sub{color:var(--mut);font-size:12px;margin-top:2px}
-.seen .tt::before{content:'✓ ';color:var(--gold)}
-
-/* ===== الأكثر مشاهدة ===== */
-.top5{display:grid;grid-template-columns:2fr 1fr 1fr;gap:22px 18px;align-items:start}
-.tc{display:block;text-align:right;color:inherit}
-.tc:first-child{grid-row:span 2}
-.tc .md{position:relative;display:block;aspect-ratio:16/9;border-radius:var(--r);overflow:hidden;background:#141c16;box-shadow:0 20px 50px -25px #000;transition:transform .35s cubic-bezier(.3,1.3,.5,1),box-shadow .3s}
-.tc .md::after{content:'';position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px rgba(255,255,255,.07);transition:box-shadow .3s}
-.tc:hover .md{transform:translateY(-4px)}
-.tc:hover .md::after{box-shadow:inset 0 0 0 2px var(--gold)}
-.tc img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
-.tc:hover img{transform:scale(1.04)}
-.tc .rk{position:absolute;bottom:10px;right:10px;width:38px;height:38px;border-radius:10px;display:grid;place-items:center;font:900 20px/1 var(--disp);background:rgba(7,10,8,.85);backdrop-filter:blur(6px);border:1px solid rgba(246,220,155,.45);color:var(--gold2);box-shadow:0 4px 12px rgba(0,0,0,.45)}
-.tc:first-child .rk{width:52px;height:52px;border-radius:13px;font-size:28px;bottom:14px;right:14px;background:var(--gold-grad);color:#1b1407;border:0}
-.tc .play{position:absolute;top:50%;left:50%;width:58px;height:58px;margin:-29px 0 0 -29px;border-radius:50%;display:grid;place-items:center;background:rgba(7,10,8,.55);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.3);opacity:0;transform:scale(.8);transition:.3s}
-.tc:first-child .play{width:76px;height:76px;margin:-38px 0 0 -38px}
-.tc:hover .play{opacity:1;transform:none}
-.tc .cap{display:block;padding:12px 4px 0}
-.tc .cap .tx{display:block;min-width:0}
-.tc .cap b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font:700 15px/1.5 var(--disp);color:var(--ivory)}
-.tc:first-child .cap b{font-size:clamp(18px,1.8vw,23px)}
-.tc .cap .tx>span{display:inline-flex;gap:6px;align-items:center;margin-top:8px;padding:3px 10px;border-radius:999px;background:rgba(212,174,98,.14);border:1px solid rgba(212,174,98,.32);color:var(--gold2);font-size:12px;font-weight:700}
-@media(max-width:900px){.top5{grid-template-columns:1fr 1fr}.tc:first-child{grid-column:span 2;grid-row:auto}}
-@media(max-width:520px){.top5{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:-16px;padding:0 16px 6px;scrollbar-width:none;max-width:100vw}.tc,.tc:first-child{flex:0 0 84%;scroll-snap-align:center}}
-
-/* ===== كل الحلقات ===== */
-.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
-.find{position:relative}
-.find input{height:42px;width:min(280px,70vw);border-radius:999px;border:1px solid var(--line2);background:var(--panel);color:var(--ink);font:500 14px var(--body);padding:0 42px 0 16px}
-.find input:focus{outline:none;border-color:var(--gold)}
-.find svg{position:absolute;right:14px;top:50%;transform:translateY(-50%);color:var(--mut)}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:26px 20px}
-.ep{display:block;text-align:right;width:100%}
-.ep .th{width:100%;border-radius:14px}
-.ep .th .du{bottom:8px;left:8px}
-.ep .th::after{content:'';position:absolute;inset:0;border-radius:14px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.06);transition:box-shadow .3s}
-.ep:hover .th::after{box-shadow:inset 0 0 0 2px var(--gold)}
-.ep:hover .th img{transform:scale(1.06)}
-.ep .no{position:absolute;top:8px;right:8px;padding:2px 9px;border-radius:7px;background:rgba(7,10,8,.78);backdrop-filter:blur(6px);color:var(--gold2);font:800 12px var(--disp)}
-.ep .new{position:absolute;top:8px;left:8px;padding:2px 9px;border-radius:7px;background:var(--red);color:#fff;font-weight:700;font-size:11px}
-.ep .clip{background:var(--gold);color:#1b1407}
-.ep b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin-top:12px;font:700 15px/1.5 var(--disp);color:var(--ivory)}
-.ep small{color:var(--mut);font-size:12.5px}
-.more{display:flex;justify-content:center;margin-top:30px}
-@media(max-width:560px){.grid{grid-template-columns:1fr 1fr;gap:18px 12px}.ep b{font-size:13px;margin-top:8px}.ep small{font-size:11.5px}.ep .th,.ep .th::after{border-radius:10px}.ep .th .du{bottom:5px;left:5px}}
-.fans{display:grid;grid-template-columns:1fr 1fr;gap:20px}
-@media(max-width:900px){.fans{grid-template-columns:1fr}}
-.fcard{position:relative;border-radius:24px;padding:28px;border:1px solid var(--line);background:radial-gradient(120% 80% at 100% 0,rgba(212,174,98,.10),transparent 55%),linear-gradient(180deg,var(--panel2),var(--panel));overflow:hidden}
-.fcard::before{content:'';position:absolute;inset:0;background:repeating-linear-gradient(90deg,rgba(255,255,255,.015) 0 60px,transparent 60px 120px);pointer-events:none}
-.ftag{display:inline-flex;align-items:center;gap:8px;padding:5px 12px;border-radius:999px;background:rgba(212,174,98,.14);border:1px solid rgba(212,174,98,.3);color:var(--gold2);font-weight:700;font-size:12.5px}
-.ftag .dot{width:7px;height:7px;border-radius:50%;background:var(--gold2);box-shadow:0 0 10px var(--gold2)}
-.fcard h3{position:relative;margin:14px 0 18px;font:800 clamp(20px,2.2vw,26px)/1.4 var(--disp);color:var(--ivory)}
-.opts{position:relative;display:grid;gap:10px}
-.opt{position:relative;display:flex;align-items:center;gap:12px;width:100%;min-height:54px;padding:0 18px;border-radius:14px;border:1px solid var(--line2);background:rgba(255,255,255,.035);text-align:right;font:700 16px var(--body);color:var(--ink);overflow:hidden;transition:border-color .2s,background .2s,transform .2s}
-.opt:hover:not([disabled]){border-color:var(--gold);background:rgba(212,174,98,.08)}
-.opt:active:not([disabled]){transform:scale(.98)}
-.opt[disabled]{cursor:default}
-.opt .bar{position:absolute;inset:0 0 0 auto;width:0;background:linear-gradient(270deg,rgba(212,174,98,.30),rgba(212,174,98,.12));transition:width 1s cubic-bezier(.2,.8,.2,1)}
-.opt.mine{border-color:var(--gold)}
-.opt.mine .bar{background:linear-gradient(270deg,rgba(246,220,155,.5),rgba(212,174,98,.22))}
-.opt .lb{position:relative;flex:1}
-.opt .pc{position:relative;font:800 16px var(--disp);color:var(--gold2);direction:ltr;opacity:0;transition:opacity .4s .3s}
-.voted .opt .pc{opacity:1}
-.opt .ck{position:relative;width:22px;height:22px;border-radius:50%;border:2px solid var(--line2);flex:none;display:grid;place-items:center}
-.opt.mine .ck{background:var(--gold);border-color:var(--gold)}
-.opt.mine .ck::after{content:'';width:9px;height:5px;border:solid #1b1407;border-width:0 0 2.5px 2.5px;transform:rotate(-45deg) translate(1px,-1px)}
-.fnote{position:relative;margin:14px 0 0;color:var(--mut);font-size:13px}
-.fld{position:relative;display:block;margin-bottom:12px}
-.fld span{display:block;font-size:13px;font-weight:700;color:var(--mut);margin-bottom:6px}
-.fld input,.fld textarea{width:100%;border-radius:14px;border:1px solid var(--line2);background:rgba(0,0,0,.25);color:var(--ink);font:500 15px/1.6 var(--body);padding:12px 14px;resize:vertical;transition:border-color .2s,box-shadow .2s}
-.fld input:focus,.fld textarea:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(212,174,98,.15)}
-.fld .cnt{position:absolute;bottom:10px;left:12px;font-style:normal;font-size:11.5px;color:var(--dim);direction:ltr}
-#askF .btn{width:100%;margin-top:4px}
-.sent{position:relative;text-align:center;padding:26px 10px 8px}
-.sent .ok{display:grid;place-items:center;width:64px;height:64px;margin:0 auto 14px;border-radius:50%;background:var(--gold-grad);box-shadow:0 0 0 10px rgba(212,174,98,.12);animation:okpop .5s cubic-bezier(.3,1.6,.5,1)}
-@keyframes okpop{from{transform:scale(.4);opacity:0}}
-.sent b{display:block;font:800 22px var(--disp);color:var(--ivory)}
-.sent p{color:var(--mut);margin:6px 0 16px}
-.empty{padding:50px 20px;text-align:center;color:var(--mut);border:1px dashed var(--line2);border-radius:var(--r)}
-
-/* ===== عن البرنامج ===== */
-.about{position:relative;display:grid;grid-template-columns:1fr minmax(0,1.25fr);align-items:center;border-radius:26px;overflow:hidden;border:1px solid var(--line);background:var(--panel)}
-.about .pic{display:block;width:100%;height:auto;aspect-ratio:1731/909;align-self:stretch;object-fit:contain;background:#0b0f0c}
-.about .tx{padding:44px 40px}
-.about h2{margin:0 0 14px;font:900 clamp(26px,3.4vw,42px)/1.15 var(--disp);background:var(--gold-grad);-webkit-background-clip:text;background-clip:text;color:transparent}
-.about p{color:#c5cbc3;margin:0 0 14px;font-size:16px}
-.about ul{list-style:none;padding:0;margin:20px 0 26px;display:grid;gap:10px}
-.about li{display:flex;gap:10px;align-items:flex-start;color:var(--ink)}
-.about li::before{content:'';flex:none;width:8px;height:8px;margin-top:9px;border-radius:2px;background:var(--gold);transform:rotate(45deg)}
-@media(max-width:1000px){.about{grid-template-columns:1fr}.about .pic{order:-1}.about .tx{padding:26px 22px 30px}}
-
-footer{margin-top:90px;border-top:1px solid var(--line);padding:30px 0 calc(40px + env(safe-area-inset-bottom));color:var(--dim);font-size:13px}
-footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;align-items:center}
-
-.toast{position:fixed;bottom:calc(24px + env(safe-area-inset-bottom));left:50%;transform:translate(-50%,20px);background:var(--ivory);color:#111;padding:12px 20px;border-radius:12px;font-weight:700;opacity:0;transition:.3s;pointer-events:none;z-index:99;max-width:90vw;text-align:center}
-.toast.show{opacity:1;transform:translate(-50%,0)}
-
-/* ظهور تدريجي */
-.rv{opacity:0;transform:translateY(26px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
-.rv.in{opacity:1;transform:none}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}html{scroll-behavior:auto}}
-</style>
 </head>
-<body>
-
-<header class="nav" id="nav">
+<body data-page="home">
+<a class="skip" href="#main">انتقل إلى المحتوى</a>
+<header class="nav solid" id="nav">
   <div class="wrap">
-    <a class="logo" href="#top" aria-label="المنصّة مع تركي العجمة"><img src="assets/logo.png" alt="المنصّة مع تركي العجمة" width="640" height="253"></a>
-    <nav class="links" aria-label="الأقسام">
-      <a href="#watch">شاهد الآن</a>
-      <a href="#top5">الأكثر مشاهدة</a>
-      <a href="#fans">صوت الجمهور</a>
-      <a href="#all">كل الحلقات</a>
-      <a href="#about">عن البرنامج</a>
-    </nav>
-    <button class="snd" id="snd" type="button" aria-pressed="true" aria-label="أصوات الصفحة" title="أصوات الصفحة"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5L6 9H2v6h4l5 4z"/><path class="w" d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/><path class="x" d="M22 9l-6 6M16 9l6 6"/></svg></button>
-    <a class="btn red sm sub" href="#" target="_blank" rel="noopener">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8zM9.8 15.1V8.9l5.7 3.1z"/></svg>
-      اشترك
-    </a>
+    <a class="logo" href="" aria-label="المنصّة مع تركي العجمة: الرئيسية"><img src="assets/logo.png" alt="المنصّة مع تركي العجمة" width="640" height="253"></a>
+    <nav class="links" aria-label="أقسام الموقع"><a href="" aria-current=page>الرئيسية</a><a href="episodes/">كل الحلقات</a><a href="fans/">صوت الجمهور</a><a href="about/">عن البرنامج</a></nav>
+    <button class="snd" id="snd" type="button" aria-pressed="true" aria-label="أصوات الموقع" title="أصوات الموقع"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5L6 9H2v6h4l5 4z"/><path class="w" d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/><path class="x" d="M22 9l-6 6M16 9l6 6"/></svg></button>
+    <a class="btn red sm sub" href="https://www.youtube.com/@thmanyahsports?sub_confirmation=1" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8zM9.8 15.1V8.9l5.7 3.1z"/></svg>اشترك</a>
   </div>
 </header>
-
-<main id="top">
-  <section class="hero" aria-label="المنصّة مع تركي العجمة">
+<main id="main">
+<section class="hero" aria-label="المنصّة مع تركي العجمة">
     <div class="bg"><img src="assets/poster.jpg" alt="بوستر برنامج المنصّة مع تركي العجمة" width="1731" height="909" fetchpriority="high"><div class="lights" aria-hidden="true"><span class="beam"></span><i></i><i></i></div></div>
     <div class="wrap hcopy">
-      <h1 class="sr">المنصّة مع تركي العجمة: كل الحلقات</h1>
+      <h1 class="sr">المنصّة مع تركي العجمة: الموقع الرسمي للحلقات</h1>
       <div class="cta">
-        <button class="btn gold" id="playLatest" type="button"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg>شاهد أحدث حلقة</button>
-        <a class="btn ghost" href="#all">تصفّح كل الحلقات</a>
+        <a class="btn gold" id="playLatest" href="episodes/"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg>شاهد أحدث حلقة</a>
+        <a class="btn ghost" href="episodes/">تصفّح كل الحلقات</a>
         <span class="kicker"><span class="live"></span><span id="kick">أحدث حلقة متاحة الآن</span></span>
       </div>
     </div>
   </section>
 
-  <div class="wrap board rv">
-    <div class="score" aria-label="أرقام البرنامج">
+  <div class="wrap board rv"><div class="score" aria-label="أرقام البرنامج">
       <div><b data-count="eps">0</b><span>حلقة</span></div>
       <div><b data-count="views">0</b><span>مشاهدة على يوتيوب</span></div>
       <div><b data-count="hours">0</b><span>ساعة محتوى</span></div>
       <div><b id="lastDate">—</b><span>آخر حلقة</span></div>
-    </div>
-  </div>
+    </div></div>
 
-  <section class="block wrap" id="watch">
-    <div class="sh rv"><div class="t"><small>على المنصّة الآن</small><h2>شاهد الآن</h2></div></div>
-    <div class="stagebox">
-      <div class="rv">
-        <div class="screen"><div class="player" id="pbox">
-          <div class="ph" id="ph"><span class="pbtn"><svg width="30" height="30" viewBox="0 0 24 24" fill="#1b1407" aria-hidden="true"><path d="M8 4.5l12 7.5-12 7.5z"/></svg></span><span class="note" id="phNote"></span></div>
-          <div id="yt"></div>
-        </div></div>
-        <div class="now">
-          <div class="meta" id="nMeta"></div>
-          <h3 id="nTitle">—</h3>
-          <div class="acts">
-            <button class="chip" id="prev" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>الحلقة الأحدث</button>
-            <button class="chip" id="next" type="button">الحلقة الأقدم<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
-            <button class="chip" id="share" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M15 5l6 6-6 6M21 11H9a6 6 0 0 0-6 6v2"/></svg>مشاركة</button>
-            <button class="chip" id="auto" type="button" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M17 2l4 4-4 4M3 11v-1a4 4 0 0 1 4-4h14M7 22l-4-4 4-4M21 13v1a4 4 0 0 1-4 4H3"/></svg>تشغيل تلقائي</button>
-            <a class="chip" id="ytl" href="#" target="_blank" rel="noopener">افتح في يوتيوب ↗</a>
-          </div>
-        </div>
+  <section class="block wrap" id="new">
+    <div class="sh rv"><div class="t"><small>على المنصّة الآن</small><h2>أحدث حلقة</h2></div></div>
+    <article class="feat rv" id="feat" hidden>
+      <a class="md" href="episodes/"><img alt="" width="1280" height="720"><span class="pbtn"><svg width="30" height="30" viewBox="0 0 24 24" fill="#1b1407" aria-hidden="true"><path d="M8 4.5l12 7.5-12 7.5z"/></svg></span></a>
+      <div class="tx">
+        <div class="meta"></div>
+        <h3>—</h3>
+        <div class="cta"><a class="btn gold go" href="episodes/"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg>شاهد الحلقة</a></div>
       </div>
-      <aside class="queue rv" aria-label="قائمة الحلقات">
-        <div class="qh"><b>قائمة الحلقات</b><div class="m" id="qM"></div><div class="prog"><i id="qP"></i></div></div>
-        <div class="ql" id="ql"></div>
-      </aside>
-    </div>
+    </article>
+  </section>
+
+  <section class="block wrap">
+    <div class="sh rv"><div class="t"><small>الحلقات السابقة</small><h2>شاهد أيضًا</h2></div><a class="seeall" href="episodes/">كل الحلقات ←</a></div>
+    <div class="row rv" id="latest"></div>
   </section>
 
   <section class="block wrap" id="top5" hidden>
-    <div class="sh rv"><div class="t"><small>التشكيلة الأساسية</small><h2>الأكثر مشاهدة</h2></div></div>
+    <div class="sh rv"><div class="t"><small>التشكيلة الأساسية</small><h2>الأكثر مشاهدة</h2></div><a class="seeall" href="episodes/?sort=views">الترتيب الكامل ←</a></div>
     <div class="top5 rv" id="t5"></div>
   </section>
 
   <section class="block wrap" id="fans">
-    <div class="sh rv"><div class="t"><small>صوت الجمهور</small><h2>شارك في المنصّة</h2></div></div>
+    <div class="sh rv"><div class="t"><small>صوت الجمهور</small><h2>شارك في المنصّة</h2></div><a class="seeall" href="fans/">صفحة الجمهور ←</a></div>
     <div class="fans">
       <article class="fcard poll rv" aria-labelledby="pollQ">
         <div class="ftag"><span class="dot"></span>تصويت الحلقة</div>
@@ -359,7 +88,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
         <div class="ftag"><span class="dot"></span>اسأل تركي</div>
         <h3 id="askH">لديك سؤال أو رأي للحلقة القادمة؟</h3>
         <form id="askF" novalidate>
-          <label class="fld"><span>اسمك</span><input id="askN" maxlength="40" autocomplete="name" placeholder="مثلاً: أبو فهد"></label>
+          <label class="fld"><span>اسمك</span><input id="askN" maxlength="40" autocomplete="name" placeholder="مثلًا: أبو فهد"></label>
           <label class="fld"><span>سؤالك</span><textarea id="askT" maxlength="280" rows="4" required placeholder="اكتب سؤالك لتركي العجمة…"></textarea><i class="cnt" id="askC">0 / 280</i></label>
           <button class="btn gold" id="askB" type="submit"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4z"/></svg>أرسل السؤال</button>
         </form>
@@ -368,385 +97,24 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
     </div>
   </section>
 
-  <section class="block wrap" id="all">
-    <div class="sh rv">
-      <div class="t"><small>الأرشيف الكامل</small><h2>كل الحلقات</h2></div>
-      <div class="tools">
-        <label class="find"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="q" type="search" placeholder="ابحث باسم ضيف أو موضوع" aria-label="بحث في الحلقات"></label>
-        <div class="tools" role="group" aria-label="ترتيب">
-          <button class="chip on" type="button" data-sort="new" aria-pressed="true">الأحدث</button>
-          <button class="chip" type="button" data-sort="old" aria-pressed="false">الأقدم</button>
-          <button class="chip" type="button" data-sort="views" aria-pressed="false">الأكثر مشاهدة</button>
-        </div>
-      </div>
-    </div>
-    <div class="grid" id="grid"></div>
-    <div class="more"><button class="btn ghost" id="moreBtn" type="button" hidden>عرض المزيد من الحلقات</button></div>
-  </section>
-
-  <section class="block wrap" id="about">
-    <div class="about rv">
-      <img class="pic" src="assets/poster.jpg" alt="بوستر المنصّة مع تركي العجمة" width="1731" height="909" loading="lazy">
-      <div class="tx">
-        <h2>المنصّة</h2>
-        <p>برنامج رياضي سعودي يقدّمه تركي العجمة: نقاش مباشر وصريح في أحداث كرة القدم، وضيوف من قلب الملعب والإدارة والإعلام.</p>
-        <ul>
-          <li>حلقات جديدة أولًا بأول من القناة الرسمية</li>
-        </ul>
-        <div class="cta">
-          <a class="btn red sub" href="#" target="_blank" rel="noopener">اشترك في القناة</a>
-          <a class="btn ghost" id="plLink" href="#" target="_blank" rel="noopener">قائمة التشغيل على يوتيوب ↗</a>
-        </div>
-      </div>
+  <section class="block wrap">
+    <div class="cards3">
+      <a class="ncard rv" href="episodes/"><span class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9l5 3-5 3z"/></svg></span><b>الأرشيف الكامل</b><span>كل حلقات البرنامج مع البحث باسم الضيف أو الموضوع، والترتيب حسب الأحدث أو الأكثر مشاهدة.</span><em>تصفّح <span id="epCount"></span> حلقة ←</em></a>
+      <a class="ncard rv" href="fans/"><span class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/><path d="M8.5 12h.01M12 12h.01M15.5 12h.01"/></svg></span><b>صوت الجمهور</b><span>صوّت في سؤال الحلقة، وأرسل سؤالك لتركي العجمة ليُطرح في الحلقات القادمة.</span><em>شارك الآن ←</em></a>
+      <a class="ncard rv" href="about/"><span class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5h.01"/></svg></span><b>عن البرنامج</b><span>تعرّف على المنصّة وأرقامها، واشترك في القناة الرسمية لتصلك الحلقات أولًا بأول.</span><em>اعرف أكثر ←</em></a>
     </div>
   </section>
 </main>
-
-<footer><div class="wrap"><span>كل الحلقات معروضة من القناة الرسمية على يوتيوب</span><span id="upd"></span></div></footer>
+<footer class="site"><div class="wrap">
+  <div class="fgrid">
+    <div><img src="assets/logo.png" alt="المنصّة مع تركي العجمة" width="640" height="253" loading="lazy"><p>برنامج رياضي سعودي يقدّمه تركي العجمة: نقاش مباشر وصريح في أحداث كرة القدم، وضيوف من قلب الملعب والإدارة والإعلام.</p></div>
+    <div><h4>الموقع</h4><ul><li><a href="">الرئيسية</a></li><li><a href="episodes/">كل الحلقات</a></li><li><a href="fans/">صوت الجمهور</a></li><li><a href="about/">عن البرنامج</a></li></ul></div>
+    <div><h4>على يوتيوب</h4><ul><li><a class="sub" href="https://www.youtube.com/@thmanyahsports?sub_confirmation=1" target="_blank" rel="noopener">اشترك في القناة ↗</a></li><li><a class="plLink" href="#" target="_blank" rel="noopener">قائمة التشغيل ↗</a></li></ul></div>
+  </div>
+  <div class="fbot"><span>كل الحلقات معروضة من القناة الرسمية على يوتيوب</span><span class="upd"></span></div>
+</div></footer>
+<nav class="tabbar" aria-label="التنقل"><a href="" aria-current=page><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg>الرئيسية</a><a href="episodes/"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9l5 3-5 3z"/></svg>الحلقات</a><a href="fans/"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/><path d="M8.5 12h.01M12 12h.01M15.5 12h.01"/></svg>الجمهور</a><a href="about/"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5h.01"/></svg>البرنامج</a></nav>
 <div class="toast" id="toast" role="status"></div>
-
-<script>
-{
-/* ======== الإعدادات ========
-   البيانات بتتقري من episodes.json (بيتحدّث لوحده كل يوم من البلاي ليست).
-   لو الملف مش موجود، الصفحة بتستخدم القائمة اللي تحت. */
-const FALLBACK = { playlist: '', channel: { name: '', url: '' }, episodes: [] };
-
-const $ = (id) => document.getElementById(id);
-const PROG_KEY = 'mnassa-prog', LAST_KEY = 'mnassa-last';
-const st = { eps: [], cur: 0, live: false, auto: true, sort: 'new', q: '', shown: 12, data: FALLBACK };
-let yt = null, prog = {};
-try { prog = JSON.parse(localStorage.getItem(PROG_KEY) || '{}'); } catch (_) {}
-const saveProg = () => { try { localStorage.setItem(PROG_KEY, JSON.stringify(prog)); } catch (_) {} };
-
-const thumb = (id, q = 'hqdefault') => `https://i.ytimg.com/vi/${encodeURIComponent(id)}/${q}.jpg`;
-const fmt = (n) => new Intl.NumberFormat('en', { notation: 'compact', maximumFractionDigits: 1 }).format(n || 0);
-const fmtAr = (n) => new Intl.NumberFormat('ar-EG').format(n || 0);
-const dur = (s) => { s = Math.round(s || 0); if (!s) return ''; const h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60), x = String(s % 60).padStart(2, '0'); return h ? `${h}:${String(m).padStart(2, '0')}:${x}` : `${m}:${x}`; };
-const date = (d, o = { day: 'numeric', month: 'long', year: 'numeric' }) => { const t = new Date(d); return isNaN(t) ? '' : t.toLocaleDateString('ar-SA-u-ca-gregory-nu-arab', o); };
-const when = (e) => e.date ? ago(e.date) : (e.age || '');
-const ago = (d) => { const t = new Date(d); if (isNaN(t)) return ''; const days = Math.floor((Date.now() - t) / 864e5);
-  if (days < 1) return 'اليوم'; if (days < 2) return 'أمس'; if (days < 3) return 'قبل يومين'; if (days < 7) return `قبل ${fmtAr(days)} أيام`;
-  const w = Math.floor(days / 7); if (days < 30) return w === 1 ? 'قبل أسبوع' : w === 2 ? 'قبل أسبوعين' : `قبل ${fmtAr(w)} أسابيع`; return date(d, { month: 'long', year: 'numeric' }); };
-const isNew = (d) => !!d && (Date.now() - new Date(d)) / 864e5 < 4;
-// العنوان المختصر: بيشيل اسم البرنامج والمقدّم من العنوان عشان يبان الموضوع/الضيف
-const short = (t) => (t || '').replace(/\s*[|｜\-–—:]\s*(برنامج\s*)?(ال)?منص[ةه]\s*/g, ' ').replace(/(برنامج\s*)?(ال)?منص[ةه]\s*[|｜\-–—:]\s*/g, '').replace(/\s*[|｜\-–—]?\s*مع\s+تركي\s+العجم[ةه]\s*/g, ' ').replace(/\s{2,}/g, ' ').trim() || t;
-const toast = (m) => { const t = $('toast'); t.textContent = m; t.classList.add('show'); clearTimeout(toast.h); toast.h = setTimeout(() => t.classList.remove('show'), 2400); };
-const el = (tag, cls, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html) e.innerHTML = html; return e; };
-
-function boot(data) {
-  st.data = data;
-  // ترتيب ثابت من الأحدث للأقدم، ورقم الحلقة من الأقدم
-  // الترتيب حسب مكان الحلقة في البلاي ليست (pos: 1 = أول حلقة)، وإلا حسب التاريخ
-  st.eps = (data.episodes || []).filter((e) => e && e.id).slice()
-    .sort((a, b) => (b.pos || 0) - (a.pos || 0) || new Date(b.date || 0) - new Date(a.date || 0));
-  const N = st.eps.length; st.eps.forEach((e, i) => { e.no = e.pos || N - i; e.short = short(e.title); });
-  const ch = data.channel || {};
-  document.querySelectorAll('.sub').forEach((a) => { a.href = ch.url ? ch.url.replace(/\/$/, '') + '?sub_confirmation=1' : (data.playlist ? `https://www.youtube.com/playlist?list=${data.playlist}` : '#'); });
-  $('plLink').href = data.playlist ? `https://www.youtube.com/playlist?list=${data.playlist}` : '#';
-  if (data.updated) $('upd').textContent = 'آخر تحديث للقائمة: ' + date(data.updated);
-  if (!N) { $('grid').innerHTML = '<div class="empty">ستظهر الحلقات هنا فور تحديث قائمة الحلقات.</div>'; $('nTitle').textContent = 'لا توجد حلقات بعد'; return; }
-
-  scoreboard();
-  $('kick').textContent = `أحدث حلقة · ${ago(st.eps[0].date)}`;
-
-  // البداية: لينك #e12 أو #e12-t300، وإلا آخر حلقة كنت بتتفرج عليها، وإلا الأحدث
-  let start = 0, t0 = 0;
-  const m = location.hash.match(/^#e(\d+)(?:-t(\d+))?$/);
-  if (m) { const k = st.eps.findIndex((e) => e.no === +m[1]); if (k >= 0) { start = k; t0 = +(m[2] || 0); } }
-  else { try { const l = JSON.parse(localStorage.getItem(LAST_KEY) || 'null'); const k = l ? st.eps.findIndex((e) => e.id === l.id) : -1; if (k >= 0 && !(prog[l.id] || {}).w) { start = k; t0 = l.t || 0; } } catch (_) {} }
-  queue(); select(start, t0, false); top5(); grid();
-  if (m) setTimeout(() => $('watch').scrollIntoView(), 200);
-}
-
-function scoreboard() {
-  const v = st.eps.reduce((a, e) => a + (e.views || 0), 0), s = st.eps.reduce((a, e) => a + (e.seconds || 0), 0);
-  const vals = { eps: st.eps.length, views: v, hours: Math.round(s / 3600) };
-  document.querySelectorAll('[data-count]').forEach((b) => {
-    const k = b.dataset.count, end = vals[k];
-    if (!end) { b.textContent = '—'; return; }
-    const show = (x) => b.textContent = Math.round(x).toLocaleString('en');
-    show(0);
-    const go = () => { const t0 = performance.now() + 350, D = k === 'views' ? 3000 : 2200;
-      const f = (t) => { const p = Math.max(0, Math.min(1, (t - t0) / D)), e = 1 - Math.pow(1 - p, 3); show(end * e); b.classList.toggle('ticking', p < 1); if (p < 1) requestAnimationFrame(f); };
-      requestAnimationFrame(f); };
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches) { show(end); return; }
-    new IntersectionObserver((en, o) => { if (en[0].isIntersecting) { o.disconnect(); go(); } }, { threshold: .6 }).observe(b);
-  });
-  $('lastDate').textContent = date(st.eps[0].date, { day: 'numeric', month: 'short' }) || '—';
-}
-
-function thumbBox(e, q) {
-  const th = el('span', 'th'); const im = new Image(); im.alt = ''; im.loading = 'lazy'; im.decoding = 'async';
-  im.src = thumb(e.id, q); im.onerror = () => { if (q !== 'mqdefault') im.src = thumb(e.id, 'mqdefault'); };
-  th.appendChild(im);
-  if (e.seconds) th.appendChild(el('span', 'du', dur(e.seconds)));
-  const p = prog[e.id]; if (p && p.d) { const b = el('i', 'pb'); b.style.width = (p.w ? 100 : Math.min(100, p.t / p.d * 100)) + '%'; th.appendChild(b); }
-  return th;
-}
-
-function queue() {
-  const L = $('ql'); L.textContent = '';
-  st.eps.forEach((e, i) => {
-    const b = el('button', 'qi'); b.type = 'button'; b.dataset.i = i;
-    if ((prog[e.id] || {}).w) b.classList.add('seen');
-    b.append(el('span', 'n'), thumbBox(e, 'mqdefault'));
-    const tx = el('span'); const tt = el('span', 'tt'); tt.textContent = e.short; const sb = el('span', 'sub'); sb.textContent = `الحلقة ${e.no}` + (e.views ? ` · ${fmt(e.views)} مشاهدة` : '') + (when(e) ? ` · ${when(e)}` : '');
-    tx.append(tt, sb); b.append(tx); L.appendChild(b);
-  });
-}
-
-function mark() {
-  const e = st.eps[st.cur], N = st.eps.length;
-  document.querySelectorAll('.qi').forEach((b) => { const on = +b.dataset.i === st.cur; b.setAttribute('aria-current', on); b.querySelector('.n').textContent = on ? '▶' : st.eps[+b.dataset.i].no; });
-  const cur = document.querySelector('.qi[aria-current=true]'), L = $('ql');
-  if (cur) { const t = cur.offsetTop - L.offsetTop; if (t < L.scrollTop || t + cur.offsetHeight > L.scrollTop + L.clientHeight) L.scrollTop = t - L.clientHeight / 2 + cur.offsetHeight / 2; }
-  const seen = st.eps.filter((x) => (prog[x.id] || {}).w).length;
-  $('qM').textContent = `${fmtAr(N)} حلقة` + (seen ? ` · شاهدت ${fmtAr(seen)}` : '');
-  $('qP').style.width = (seen / N * 100) + '%';
-  $('nTitle').textContent = e.title;
-  $('nMeta').innerHTML = '';
-  [[`الحلقة`, e.no], ['', e.date ? date(e.date) : (e.age || '')], ['', e.views ? fmt(e.views) + ' مشاهدة' : ''], ['', dur(e.seconds)]].forEach(([k, v], i) => {
-    if (!v) return; const s = el('span'); if (k) { s.append(k + ' '); const b = el('b'); b.textContent = v; s.append(b); } else s.textContent = v; $('nMeta').append(s);
-  });
-  $('ytl').href = `https://www.youtube.com/watch?v=${encodeURIComponent(e.id)}` + (st.data.playlist ? `&list=${st.data.playlist}` : '');
-  $('ph').style.backgroundImage = `url('${thumb(e.id, 'maxresdefault')}'),url('${thumb(e.id, 'hq720')}')`;
-  $('prev').disabled = st.cur === 0; $('next').disabled = st.cur === N - 1;
-  try { history.replaceState(null, '', `#e${e.no}`); } catch (_) {}
-}
-
-function select(i, t = 0, play = true) {
-  if (i < 0 || i >= st.eps.length) return;
-  st.cur = i; mark(); st.startAt = t;
-  const id = st.eps[i].id;
-  if (st.live && yt) {
-    const o = t > 5 ? { videoId: id, startSeconds: Math.floor(t) } : { videoId: id };
-    play ? yt.loadVideoById(o) : yt.cueVideoById(o);
-    $('ph').hidden = true;
-  } else st.pending = play;
-}
-const toPlayer = () => $('watch').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
-const playIdx = (i, t = 0) => { select(i, t, true); toPlayer(); };
-
-function top5() {
-  const list = st.eps.filter((e) => e.views).slice().sort((a, b) => b.views - a.views).slice(0, 5);
-  if (list.length < 3) return;
-  $('top5').hidden = false; const T = $('t5'); T.textContent = '';
-  list.forEach((e, k) => {
-    const b = el('button', 'tc'); b.type = 'button';
-    const im = new Image(); im.alt = ''; im.loading = 'lazy'; im.src = thumb(e.id, k ? 'hq720' : 'maxresdefault'); im.onerror = () => { im.onerror = null; im.src = thumb(e.id, 'mqdefault'); };
-    const md = el('span', 'md'); md.append(im, el('span', 'rk'), el('span', 'play', '<svg width="24" height="24" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M8 4.5l12 7.5-12 7.5z"/></svg>'));
-    b.append(md, el('span', 'cap', '<span class="tx"><b></b><span></span></span>'));
-    b.querySelector('.rk').textContent = k + 1;
-    b.querySelector('.cap b').textContent = e.title;
-    b.querySelector('.cap .tx>span').textContent = `${fmt(e.views)} مشاهدة · الحلقة ${e.no}`;
-    b.onclick = () => playIdx(st.eps.indexOf(e));
-    T.appendChild(b);
-  });
-}
-
-function grid() {
-  const q = st.q.trim().toLowerCase();
-  let list = st.eps.filter((e) => !q || (e.title || '').toLowerCase().includes(q) || String(e.no) === q.replace(/[٠-٩]/g, (d) => '٠١٢٣٤٥٦٧٨٩'.indexOf(d)));
-  if (st.sort === 'old') list = list.slice().reverse();
-  if (st.sort === 'views') list = list.slice().sort((a, b) => (b.views || 0) - (a.views || 0));
-  const G = $('grid'); G.textContent = '';
-  if (!list.length) { G.innerHTML = '<div class="empty">لا توجد حلقات بهذا الاسم. جرّب كلمة أخرى.</div>'; $('moreBtn').hidden = true; return; }
-  list.slice(0, st.shown).forEach((e) => {
-    const b = el('button', 'ep'); b.type = 'button';
-    const th = thumbBox(e, 'hq720'); const no = el('span', 'no'); no.textContent = `#${e.no}`; th.appendChild(no);
-    if (e.kind === 'clip') th.appendChild(el('span', 'new clip', 'مقطع خاص'));
-    else if (isNew(e.date)) th.appendChild(el('span', 'new', 'جديد'));
-    const t = el('b'); t.textContent = e.short; const s = el('small'); s.textContent = [e.views ? fmt(e.views) + ' مشاهدة' : '', when(e)].filter(Boolean).join(' · ');
-    b.append(th, t, s); b.onclick = () => playIdx(st.eps.indexOf(e));
-    G.appendChild(b);
-  });
-  $('moreBtn').hidden = list.length <= st.shown;
-}
-
-// ===== الأحداث =====
-$('ql').addEventListener('click', (ev) => { const b = ev.target.closest('.qi'); if (b) select(+b.dataset.i, 0, true); });
-document.querySelector('.acts').addEventListener('click', (ev) => { const c = ev.target.closest('.chip'); if (!c || c.id === 'auto' || c.disabled) return; document.querySelectorAll('.acts .chip').forEach((x) => x.classList.toggle('picked', x === c)); });
-$('prev').onclick = () => select(st.cur - 1, 0, true);
-$('next').onclick = () => select(st.cur + 1, 0, true);
-$('ph').onclick = () => { if (st.live) select(st.cur, st.startAt || 0, true); else toast('جارٍ تحميل المشغّل…'); };
-$('playLatest').onclick = () => playIdx(0);
-$('auto').onclick = (ev) => { st.auto = !st.auto; ev.currentTarget.setAttribute('aria-pressed', st.auto); toast(st.auto ? 'تم تفعيل التشغيل التلقائي' : 'تم إيقاف التشغيل التلقائي'); };
-$('share').onclick = async () => {
-  const e = st.eps[st.cur]; if (!e) return;
-  let url = location.href.split('#')[0] + `#e${e.no}`;
-  try { const t = st.live && yt ? Math.floor(yt.getCurrentTime()) : 0; if (t > 5) url += `-t${t}`; } catch (_) {}
-  if (navigator.share && matchMedia('(pointer:coarse)').matches) { try { await navigator.share({ title: e.title, url }); return; } catch (_) {} }
-  try { await navigator.clipboard.writeText(url); toast(url.includes('-t') ? 'تم نسخ رابط الحلقة من هذه الدقيقة' : 'تم نسخ رابط الحلقة'); } catch (_) { toast(url); }
-};
-$('q').addEventListener('input', (ev) => { st.q = ev.target.value; st.shown = 12; grid(); });
-document.querySelectorAll('[data-sort]').forEach((b) => b.onclick = () => {
-  st.sort = b.dataset.sort; st.shown = 12;
-  document.querySelectorAll('[data-sort]').forEach((x) => { const on = x === b; x.classList.toggle('on', on); x.setAttribute('aria-pressed', on); });
-  grid();
-});
-$('moreBtn').onclick = () => { st.shown += 12; grid(); };
-const nav = $('nav'); const onScroll = () => nav.classList.toggle('solid', scrollY > 40); addEventListener('scroll', onScroll, { passive: true }); onScroll();
-const io = new IntersectionObserver((en) => en.forEach((x) => { if (x.isIntersecting) { x.target.classList.add('in'); io.unobserve(x.target); } }), { rootMargin: '0px 0px -8% 0px' });
-document.querySelectorAll('.rv').forEach((x) => io.observe(x));
-
-// ===== مشغّل يوتيوب الرسمي: المشاهدة بتتحسب للقناة =====
-window.onYouTubeIframeAPIReady = () => {
-  yt = new YT.Player('yt', {
-    host: 'https://www.youtube.com',
-    playerVars: { rel: 0, playsinline: 1, modestbranding: 1 },
-    events: {
-      onReady: () => { st.live = true; const e = st.eps[st.cur]; if (!e) return; if (st.pending) select(st.cur, st.startAt || 0, true); else { yt.cueVideoById(st.startAt > 5 ? { videoId: e.id, startSeconds: Math.floor(st.startAt) } : e.id); } },
-      onStateChange: (ev) => {
-        if (ev.data === 1) $('ph').hidden = true;
-        if (ev.data !== 0) return;
-        const e = st.eps[st.cur]; prog[e.id] = Object.assign(prog[e.id] || { t: 0, d: 0 }, { w: true }); saveProg(); queue(); mark();
-        if (st.auto && st.cur + 1 < st.eps.length) { toast('الحلقة التالية…'); select(st.cur + 1, 0, true); }
-      }
-    }
-  });
-};
-if (window.YT && window.YT.Player) window.onYouTubeIframeAPIReady();
-setTimeout(() => { if (!st.live) $('phNote').textContent = 'يعمل المشغّل عند فتح الصفحة على الإنترنت'; }, 4000);
-
-// حفظ التقدّم كل 5 ثواني
-setInterval(() => {
-  if (!st.live || !yt || !yt.getPlayerState || yt.getPlayerState() !== 1) return;
-  const e = st.eps[st.cur], t = yt.getCurrentTime(), d = yt.getDuration(); if (!e || !d) return;
-  const was = (prog[e.id] || {}).w; prog[e.id] = { t, d, w: was || t / d > .92 }; saveProg();
-  try { localStorage.setItem(LAST_KEY, JSON.stringify({ id: e.id, t: Math.floor(t) })); } catch (_) {}
-}, 5000);
-
-// ===== أصوات الواجهة: خفيفة وطبيعية زي أي تطبيق =====
-// كلها متولّدة بالـ Web Audio (من غير ملفات). المتصفح بيسمح بالصوت بعد أول لمسة/ضغطة.
-const sfx = (() => {
-  let ac = null, out = null, on = true, lastHover = 0, lastEl = null;
-  try { on = localStorage.getItem('mnassa-snd') !== '0'; } catch (_) {}
-  const ctx = () => {
-    if (!ac) { try { ac = new (window.AudioContext || window.webkitAudioContext)(); out = ac.createGain(); out.gain.value = .9; out.connect(ac.destination); } catch (_) { return null; } }
-    if (ac.state === 'suspended') ac.resume();
-    return ac.state === 'running' ? ac : null;
-  };
-  // نغمة قصيرة ناعمة
-  const blip = (f, dur, vol, type = 'sine', bend = 1, delay = 0) => {
-    const a = ctx(); if (!a) return;
-    const t = a.currentTime + delay, o = a.createOscillator(), g = a.createGain();
-    o.type = type; o.frequency.setValueAtTime(f, t); if (bend !== 1) o.frequency.exponentialRampToValueAtTime(f * bend, t + dur);
-    g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol, t + .004); g.gain.exponentialRampToValueAtTime(.0001, t + dur);
-    o.connect(g).connect(out); o.start(t); o.stop(t + dur + .02);
-  };
-  // نقرة خفيفة (ضوضاء قصيرة متفلترة) زي لمسة زرار حقيقي
-  const tap = (freq, dur, vol) => {
-    const a = ctx(); if (!a) return;
-    const n = Math.floor(a.sampleRate * dur), buf = a.createBuffer(1, n, a.sampleRate), d = buf.getChannelData(0);
-    for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / n, 4);
-    const s = a.createBufferSource(), f = a.createBiquadFilter(), g = a.createGain();
-    f.type = 'bandpass'; f.frequency.value = freq; f.Q.value = 1.2; g.gain.value = vol;
-    s.buffer = buf; s.connect(f).connect(g).connect(out); s.start();
-  };
-  const play = {
-    hover: () => { tap(5200, .012, .16); blip(2400, .03, .012); },                 // مرور الماوس: تِك خفيف جدا
-    click: () => { tap(2600, .018, .5); blip(620, .06, .05, 'sine', .7); },       // ضغطة زرار
-    select: () => { blip(880, .09, .05); blip(1320, .14, .045, 'sine', 1, .055); }, // اختيار حلقة
-    toggle: (up) => { blip(up ? 660 : 990, .07, .05); blip(up ? 990 : 660, .09, .045, 'sine', 1, .05); },
-    open: () => { blip(520, .18, .035, 'sine', 1.6); tap(1800, .02, .2); },       // قائمة/بحث بيفتح
-  };
-  const api = (name, ...a) => { if (on && play[name]) play[name](...a); };
-  api.set = (v) => { on = v; try { localStorage.setItem('mnassa-snd', v ? '1' : '0'); } catch (_) {} };
-  api.get = () => on;
-  api.unlock = () => ctx();
-  api.hover = (el) => { const t = performance.now(); if (el === lastEl || t - lastHover < 70) return; lastEl = el; lastHover = t; api('hover'); };
-  api.leave = (el) => { if (el === lastEl) lastEl = null; };
-  return api;
-})();
-{
-  const HOVER = '.btn,.chip,.qi,.ep,.tc,.links a,.logo,.snd,.ph,.find input,.opt:not([disabled])';
-  const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
-  const sndBtn = $('snd'); sndBtn.setAttribute('aria-pressed', sfx.get());
-  ['pointerdown', 'keydown'].forEach((e) => addEventListener(e, () => sfx.unlock(), { once: true, capture: true }));
-  if (fine) {
-    document.addEventListener('pointerover', (ev) => { const el = ev.target.closest(HOVER); if (el && !el.disabled) sfx.hover(el); });
-    document.addEventListener('pointerout', (ev) => { const el = ev.target.closest(HOVER); if (el && !el.contains(ev.relatedTarget)) sfx.leave(el); });
-  }
-  document.addEventListener('click', (ev) => {
-    const t = ev.target;
-    if (t.closest('#snd')) return;
-    if (t.closest('.qi,.ep,.tc,#playLatest,.ph,.opt:not([disabled])')) sfx('select');
-    else if (t.closest('#auto')) sfx('toggle', st.auto);
-    else if (t.closest('[data-sort],#moreBtn')) sfx('open');
-    else if (t.closest('.btn,.chip,.links a,.logo')) sfx('click');
-  });
-  $('q').addEventListener('focus', () => sfx('open'));
-  sndBtn.onclick = () => { const v = !sfx.get(); sfx.set(v); sndBtn.setAttribute('aria-pressed', v); if (v) { sfx.unlock(); sfx('toggle', true); } toast(v ? 'تم تشغيل أصوات الصفحة' : 'تم إيقاف أصوات الصفحة'); };
-}
-
-// ===== صوت الجمهور: تصويت + اسأل تركي =====
-// الإجابات بتتبعت لـ Google Forms، والنتايج بتتقري من الشيت (منشور CSV). الإعدادات كلها في fans.json
-(() => {
-  const POLL_KEY = 'mnassa-vote-', fdata = (o) => { const f = new URLSearchParams(); Object.entries(o).forEach(([k, v]) => k && f.append(k, v)); return f; };
-  const send = (action, body) => fetch(action, { method: 'POST', mode: 'no-cors', body: fdata(body) });
-  const csv = (t) => { const rows = [[]]; let cell = '', q = false; for (let i = 0; i < t.length; i++) { const c = t[i];
-      if (q) { if (c === '"') { if (t[i + 1] === '"') { cell += '"'; i++; } else q = false; } else cell += c; }
-      else if (c === '"') q = true; else if (c === ',') { rows[rows.length - 1].push(cell); cell = ''; }
-      else if (c === '\n') { rows[rows.length - 1].push(cell); rows.push([]); cell = ''; } else if (c !== '\r') cell += c; }
-    rows[rows.length - 1].push(cell); return rows; };
-
-  function poll(cfg) {
-    const P = cfg.poll || {}, opts = P.options || [];
-    if (!P.question || !opts.length) { $('pollQ').textContent = 'التصويت القادم قريبًا'; return; }
-    $('pollQ').textContent = P.question;
-    const mineKey = POLL_KEY + P.id; let mine = null; try { mine = localStorage.getItem(mineKey); } catch (_) {}
-    const box = $('pollOpts'); box.textContent = '';
-    const btns = opts.map((o) => { const b = el('button', 'opt'); b.type = 'button'; b.dataset.o = o;
-      b.append(el('span', 'bar'), el('span', 'ck'), el('span', 'lb'), el('span', 'pc')); b.querySelector('.lb').textContent = o; box.appendChild(b); return b; });
-    let counts = null;
-    const paint = () => {
-      const voted = mine !== null; box.classList.toggle('voted', voted);
-      const c = Object.assign({}, counts || {}); if (voted && !(counts && counts.__mineIn)) c[mine] = (c[mine] || 0) + 1;
-      const total = opts.reduce((a, o) => a + (c[o] || 0), 0);
-      btns.forEach((b) => { const o = b.dataset.o, n = c[o] || 0, pct = total ? Math.round(n / total * 100) : 0;
-        b.disabled = voted; b.classList.toggle('mine', o === mine); b.setAttribute('aria-pressed', o === mine);
-        const show = voted && !!counts; b.querySelector('.bar').style.width = show ? pct + '%' : (o === mine ? '100%' : '0'); b.querySelector('.pc').textContent = show ? pct + '%' : ''; });
-      $('pollNote').textContent = !P.action ? 'التصويت يُفتح قريبًا' : voted ? (counts ? `${fmtAr(total)} صوتًا حتى الآن` : 'وصل صوتك، وستظهر النتيجة أولًا بأول') : 'اختر إجابة واحدة، وستظهر لك النتيجة فورًا';
-    };
-    const load = () => { if (!P.results) return Promise.resolve();
-      return fetch(P.results + (P.results.includes('?') ? '&' : '?') + 't=' + Date.now()).then((r) => r.ok ? r.text() : '').then((t) => {
-        if (!t) return; const rows = csv(t), h = rows.shift() || [];
-        const ip = h.findIndex((x) => /poll|التصويت|رقم/i.test(x)), ic = h.findIndex((x) => /choice|اختيار|الإجابة/i.test(x));
-        const c = {}; rows.forEach((r) => { if (ip >= 0 && r[ip] !== String(P.id)) return; const v = (r[ic >= 0 ? ic : r.length - 1] || '').trim(); if (v) c[v] = (c[v] || 0) + 1; });
-        counts = c; if (mine !== null) counts.__mineIn = !!localStorage.getItem(mineKey + '-synced'); paint();
-      }).catch(() => {}); };
-    box.addEventListener('click', (ev) => {
-      const b = ev.target.closest('.opt'); if (!b || mine !== null) return;
-      if (!P.action) { toast('التصويت يُفتح قريبًا'); return; }
-      mine = b.dataset.o; try { localStorage.setItem(mineKey, mine); } catch (_) {}
-      paint(); toast('تم تسجيل صوتك');
-      if (P.action) send(P.action, { [P.fields.poll]: P.id, [P.fields.choice]: mine }).then(() => setTimeout(() => { try { localStorage.setItem(mineKey + '-synced', '1'); } catch (_) {} load(); }, 2500)).catch(() => {});
-    });
-    paint(); load();
-  }
-
-  function ask(cfg) {
-    const A = cfg.ask || {}, T = $('askT');
-    T.addEventListener('input', () => { $('askC').textContent = `${T.value.length} / 280`; });
-    $('askF').addEventListener('submit', async (ev) => {
-      ev.preventDefault(); const text = T.value.trim();
-      if (text.length < 5) { toast('اكتب سؤالك أولًا'); T.focus(); return; }
-      if (!A.action) { toast('استقبال الأسئلة يبدأ قريبًا'); return; }
-      const b = $('askB'); b.disabled = true;
-      try { await send(A.action, { [A.fields.name]: $('askN').value.trim(), [A.fields.text]: text, [A.fields.episode || '']: st.eps[0] ? st.eps[0].no : '' });
-        $('askF').hidden = true; $('askOk').hidden = false; sfx('toggle', true); T.value = ''; $('askC').textContent = '0 / 280';
-      } catch (_) { toast('تعذّر الإرسال الآن، حاول مرة أخرى'); }
-      b.disabled = false;
-    });
-    $('askAgain').onclick = () => { $('askOk').hidden = true; $('askF').hidden = false; T.focus(); };
-  }
-
-  fetch('fans.json?' + Date.now()).then((r) => r.ok ? r.json() : {}).catch(() => ({})).then((cfg) => { poll(cfg); ask(cfg); });
-})();
-
-fetch('episodes.json?' + Date.now()).then((r) => r.ok ? r.json() : null).catch(() => null).then((j) => boot(j && j.episodes && j.episodes.length ? j : FALLBACK));
-}
-</script>
+<script src="assets/app.js?v=5" defer></script>
 </body>
 </html>
