@@ -8,7 +8,8 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="المنصّة مع تركي العجمة">
 <meta property="og:description" content="كل الحلقات في مكان واحد. اتفرج من القناة الرسمية على يوتيوب.">
-<meta property="og:image" content="assets/og.jpg">
+<meta property="og:image" content="https://ai-digital-team.github.io/almanassa/assets/og.jpg">
+<meta property="og:url" content="https://ai-digital-team.github.io/almanassa/">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#070a08">
 <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
@@ -59,6 +60,10 @@ body::before{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;
 @media(max-width:860px){.links{display:none}.nav .wrap{justify-content:space-between}}
 @media(max-width:760px){.nav:not(.solid) .logo{opacity:0}.logo{transition:opacity .3s}}
 
+.snd{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;color:var(--mut);border:1px solid var(--line);background:rgba(255,255,255,.04);transition:color .2s,background .2s}
+.snd:hover{color:var(--ivory);background:rgba(255,255,255,.09)}
+.snd .x{display:none}.snd[aria-pressed=false] .x{display:block}.snd[aria-pressed=false] .w{display:none}
+@media(max-width:860px){.snd{margin-inline-start:auto;margin-inline-end:8px}}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:48px;padding:0 24px;border-radius:999px;font:700 15px var(--body);white-space:nowrap;transition:transform .25s cubic-bezier(.3,1.5,.5,1),box-shadow .25s,background .2s}
 .btn:active{transform:scale(.95)}
 .btn.gold{background:var(--gold-grad);color:#1b1407;box-shadow:0 10px 30px -10px rgba(212,174,98,.7),inset 0 1px 0 rgba(255,255,255,.6)}
@@ -239,6 +244,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
       <a href="#all">كل الحلقات</a>
       <a href="#about">عن البرنامج</a>
     </nav>
+    <button class="snd" id="snd" type="button" aria-pressed="true" aria-label="أصوات الصفحة" title="أصوات الصفحة"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5L6 9H2v6h4l5 4z"/><path class="w" d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/><path class="x" d="M22 9l-6 6M16 9l6 6"/></svg></button>
     <a class="btn red sm sub" href="#" target="_blank" rel="noopener">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8zM9.8 15.1V8.9l5.7 3.1z"/></svg>
       اشترك
@@ -545,6 +551,69 @@ setInterval(() => {
   const was = (prog[e.id] || {}).w; prog[e.id] = { t, d, w: was || t / d > .92 }; saveProg();
   try { localStorage.setItem(LAST_KEY, JSON.stringify({ id: e.id, t: Math.floor(t) })); } catch (_) {}
 }, 5000);
+
+// ===== أصوات الواجهة: خفيفة وطبيعية زي أي تطبيق =====
+// كلها متولّدة بالـ Web Audio (من غير ملفات). المتصفح بيسمح بالصوت بعد أول لمسة/ضغطة.
+const sfx = (() => {
+  let ac = null, out = null, on = true, lastHover = 0, lastEl = null;
+  try { on = localStorage.getItem('mnassa-snd') !== '0'; } catch (_) {}
+  const ctx = () => {
+    if (!ac) { try { ac = new (window.AudioContext || window.webkitAudioContext)(); out = ac.createGain(); out.gain.value = .9; out.connect(ac.destination); } catch (_) { return null; } }
+    if (ac.state === 'suspended') ac.resume();
+    return ac.state === 'running' ? ac : null;
+  };
+  // نغمة قصيرة ناعمة
+  const blip = (f, dur, vol, type = 'sine', bend = 1, delay = 0) => {
+    const a = ctx(); if (!a) return;
+    const t = a.currentTime + delay, o = a.createOscillator(), g = a.createGain();
+    o.type = type; o.frequency.setValueAtTime(f, t); if (bend !== 1) o.frequency.exponentialRampToValueAtTime(f * bend, t + dur);
+    g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol, t + .004); g.gain.exponentialRampToValueAtTime(.0001, t + dur);
+    o.connect(g).connect(out); o.start(t); o.stop(t + dur + .02);
+  };
+  // نقرة خفيفة (ضوضاء قصيرة متفلترة) زي لمسة زرار حقيقي
+  const tap = (freq, dur, vol) => {
+    const a = ctx(); if (!a) return;
+    const n = Math.floor(a.sampleRate * dur), buf = a.createBuffer(1, n, a.sampleRate), d = buf.getChannelData(0);
+    for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / n, 4);
+    const s = a.createBufferSource(), f = a.createBiquadFilter(), g = a.createGain();
+    f.type = 'bandpass'; f.frequency.value = freq; f.Q.value = 1.2; g.gain.value = vol;
+    s.buffer = buf; s.connect(f).connect(g).connect(out); s.start();
+  };
+  const play = {
+    hover: () => { tap(5200, .012, .16); blip(2400, .03, .012); },                 // مرور الماوس: تِك خفيف جدا
+    click: () => { tap(2600, .018, .5); blip(620, .06, .05, 'sine', .7); },       // ضغطة زرار
+    select: () => { blip(880, .09, .05); blip(1320, .14, .045, 'sine', 1, .055); }, // اختيار حلقة
+    toggle: (up) => { blip(up ? 660 : 990, .07, .05); blip(up ? 990 : 660, .09, .045, 'sine', 1, .05); },
+    open: () => { blip(520, .18, .035, 'sine', 1.6); tap(1800, .02, .2); },       // قائمة/بحث بيفتح
+  };
+  const api = (name, ...a) => { if (on && play[name]) play[name](...a); };
+  api.set = (v) => { on = v; try { localStorage.setItem('mnassa-snd', v ? '1' : '0'); } catch (_) {} };
+  api.get = () => on;
+  api.unlock = () => ctx();
+  api.hover = (el) => { const t = performance.now(); if (el === lastEl || t - lastHover < 70) return; lastEl = el; lastHover = t; api('hover'); };
+  api.leave = (el) => { if (el === lastEl) lastEl = null; };
+  return api;
+})();
+{
+  const HOVER = '.btn,.chip,.qi,.ep,.tc,.links a,.logo,.snd,.ph,.find input';
+  const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
+  const sndBtn = $('snd'); sndBtn.setAttribute('aria-pressed', sfx.get());
+  ['pointerdown', 'keydown'].forEach((e) => addEventListener(e, () => sfx.unlock(), { once: true, capture: true }));
+  if (fine) {
+    document.addEventListener('pointerover', (ev) => { const el = ev.target.closest(HOVER); if (el && !el.disabled) sfx.hover(el); });
+    document.addEventListener('pointerout', (ev) => { const el = ev.target.closest(HOVER); if (el && !el.contains(ev.relatedTarget)) sfx.leave(el); });
+  }
+  document.addEventListener('click', (ev) => {
+    const t = ev.target;
+    if (t.closest('#snd')) return;
+    if (t.closest('.qi,.ep,.tc,#playLatest,.ph')) sfx('select');
+    else if (t.closest('#auto')) sfx('toggle', st.auto);
+    else if (t.closest('[data-sort],#moreBtn')) sfx('open');
+    else if (t.closest('.btn,.chip,.links a,.logo')) sfx('click');
+  });
+  $('q').addEventListener('focus', () => sfx('open'));
+  sndBtn.onclick = () => { const v = !sfx.get(); sfx.set(v); sndBtn.setAttribute('aria-pressed', v); if (v) { sfx.unlock(); sfx('toggle', true); } toast(v ? 'أصوات الصفحة شغالة' : 'أصوات الصفحة مقفولة'); };
+}
 
 fetch('episodes.json?' + Date.now()).then((r) => r.ok ? r.json() : null).catch(() => null).then((j) => boot(j && j.episodes && j.episodes.length ? j : FALLBACK));
 }
