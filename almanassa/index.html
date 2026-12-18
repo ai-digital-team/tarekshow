@@ -181,12 +181,12 @@ section.block{padding-top:72px}
 .tc:hover .md::after{box-shadow:inset 0 0 0 2px var(--gold)}
 .tc img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
 .tc:hover img{transform:scale(1.04)}
-.tc .rk{flex:none;width:40px;height:40px;border-radius:11px;display:grid;place-items:center;font:900 20px/1 var(--disp);background:rgba(212,174,98,.12);border:1px solid rgba(246,220,155,.45);color:var(--gold2)}
-.tc:first-child .rk{width:56px;height:56px;border-radius:15px;font-size:30px;background:var(--gold-grad);color:#1b1407;border:0;box-shadow:0 10px 26px -10px rgba(212,174,98,.8)}
+.tc .rk{position:absolute;bottom:8px;right:8px;width:28px;height:28px;border-radius:8px;display:grid;place-items:center;font:900 15px/1 var(--disp);background:rgba(7,10,8,.85);backdrop-filter:blur(6px);border:1px solid rgba(246,220,155,.45);color:var(--gold2);box-shadow:0 4px 12px rgba(0,0,0,.45)}
+.tc:first-child .rk{width:38px;height:38px;border-radius:10px;font-size:21px;bottom:10px;right:10px;background:var(--gold-grad);color:#1b1407;border:0}
 .tc .play{position:absolute;top:50%;left:50%;width:58px;height:58px;margin:-29px 0 0 -29px;border-radius:50%;display:grid;place-items:center;background:rgba(7,10,8,.55);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.3);opacity:0;transform:scale(.8);transition:.3s}
 .tc:first-child .play{width:76px;height:76px;margin:-38px 0 0 -38px}
 .tc:hover .play{opacity:1;transform:none}
-.tc .cap{display:flex;gap:12px;align-items:flex-start;padding:12px 4px 0}
+.tc .cap{display:block;padding:12px 4px 0}
 .tc .cap .tx{display:block;min-width:0}
 .tc .cap b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font:700 15px/1.5 var(--disp);color:var(--ivory)}
 .tc:first-child .cap b{font-size:clamp(18px,1.8vw,23px)}
@@ -535,8 +535,8 @@ function top5() {
   list.forEach((e, k) => {
     const b = el('button', 'tc'); b.type = 'button';
     const im = new Image(); im.alt = ''; im.loading = 'lazy'; im.src = thumb(e.id, k ? 'hq720' : 'maxresdefault'); im.onerror = () => { im.onerror = null; im.src = thumb(e.id, 'mqdefault'); };
-    const md = el('span', 'md'); md.append(im, el('span', 'play', '<svg width="24" height="24" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M8 4.5l12 7.5-12 7.5z"/></svg>'));
-    b.append(md, el('span', 'cap', '<span class="rk"></span><span class="tx"><b></b><span></span></span>'));
+    const md = el('span', 'md'); md.append(im, el('span', 'rk'), el('span', 'play', '<svg width="24" height="24" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M8 4.5l12 7.5-12 7.5z"/></svg>'));
+    b.append(md, el('span', 'cap', '<span class="tx"><b></b><span></span></span>'));
     b.querySelector('.rk').textContent = k + 1;
     b.querySelector('.cap b').textContent = e.title;
     b.querySelector('.cap .tx>span').textContent = `${fmt(e.views)} مشاهدة · الحلقة ${e.no}`;
