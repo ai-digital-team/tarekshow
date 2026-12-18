@@ -79,7 +79,10 @@ body::before{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;
 .hero{position:relative;padding-top:calc(70px + env(safe-area-inset-top));isolation:isolate}
 .hero .bg{position:relative;max-width:1731px;margin:0 auto;overflow:hidden}
 .hero .bg img{width:100%;height:auto;aspect-ratio:1731/909;display:block}
-.hero .bg::after{content:'';position:absolute;inset:auto 0 0 0;height:7%;background:linear-gradient(180deg,transparent,var(--bg));pointer-events:none}
+.hero .bg::after{content:'';position:absolute;inset:0;pointer-events:none;z-index:2;background:linear-gradient(180deg,rgba(7,10,8,.35) 0%,transparent 9%,transparent 66%,rgba(7,10,8,.55) 84%,var(--bg) 100%)}
+.hero .bg img{-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 2.5%,#000 97.5%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 2.5%,#000 97.5%,transparent 100%)}
+.hero::after{content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(60% 50% at 50% 55%,rgba(212,174,98,.10),transparent 70%)}
+.hcopy{position:relative;z-index:3;margin-top:-64px}
 .hero .bg::before{content:'';position:absolute;inset:0;box-shadow:inset 0 0 0 1px rgba(255,255,255,.03);pointer-events:none;z-index:1}
 
 /* أضواء الملعب */
@@ -98,12 +101,12 @@ body::before{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;
 @keyframes ping{70%{box-shadow:0 0 0 10px rgba(208,16,43,0)}100%{box-shadow:0 0 0 0 rgba(208,16,43,0)}}
 .cta{display:flex;flex-wrap:wrap;gap:12px}
 @media(max-width:760px){
-  .hcopy{padding-top:16px}
+  .hcopy{padding-top:16px;margin-top:-26px}
   .hero{padding-top:calc(62px + env(safe-area-inset-top))}
 }
 
 /* ===== لوحة النتائج ===== */
-.board{position:relative;z-index:3;margin-top:26px}
+.board{position:relative;z-index:3;margin-top:22px}
 @media(max-width:760px){.board{margin-top:0}}
 .score{display:grid;grid-template-columns:repeat(4,1fr);border-radius:22px;overflow:hidden;border:1px solid var(--line2);background:linear-gradient(180deg,rgba(22,33,26,.92),rgba(12,19,14,.95));backdrop-filter:blur(14px);box-shadow:0 30px 80px -30px #000}
 .score>div{position:relative;padding:22px 24px}
@@ -141,6 +144,8 @@ section.block{padding-top:72px}
 .chip:hover{background:#1d2a21;border-color:var(--line2)}
 .chip:active{transform:scale(.95)}
 .chip[aria-pressed=true],.chip.on{background:var(--ivory);color:#111;border-color:var(--ivory)}
+.acts .chip.picked{background:linear-gradient(180deg,rgba(246,220,155,.22),rgba(212,174,98,.12));border-color:var(--gold);color:var(--gold2);box-shadow:0 0 0 3px rgba(212,174,98,.16),0 8px 22px -10px rgba(212,174,98,.7)}
+.acts .chip:disabled{opacity:.4;cursor:default}
 .chip svg{width:17px;height:17px}
 
 /* قائمة جنب المشغّل */
@@ -208,6 +213,39 @@ section.block{padding-top:72px}
 .ep small{color:var(--mut);font-size:12.5px}
 .more{display:flex;justify-content:center;margin-top:30px}
 @media(max-width:560px){.grid{grid-template-columns:1fr 1fr;gap:18px 12px}.ep b{font-size:13px;margin-top:8px}.ep small{font-size:11.5px}.ep .th,.ep .th::after{border-radius:10px}.ep .th .du{bottom:5px;left:5px}}
+.fans{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+@media(max-width:900px){.fans{grid-template-columns:1fr}}
+.fcard{position:relative;border-radius:24px;padding:28px;border:1px solid var(--line);background:radial-gradient(120% 80% at 100% 0,rgba(212,174,98,.10),transparent 55%),linear-gradient(180deg,var(--panel2),var(--panel));overflow:hidden}
+.fcard::before{content:'';position:absolute;inset:0;background:repeating-linear-gradient(90deg,rgba(255,255,255,.015) 0 60px,transparent 60px 120px);pointer-events:none}
+.ftag{display:inline-flex;align-items:center;gap:8px;padding:5px 12px;border-radius:999px;background:rgba(212,174,98,.14);border:1px solid rgba(212,174,98,.3);color:var(--gold2);font-weight:700;font-size:12.5px}
+.ftag .dot{width:7px;height:7px;border-radius:50%;background:var(--gold2);box-shadow:0 0 10px var(--gold2)}
+.fcard h3{position:relative;margin:14px 0 18px;font:800 clamp(20px,2.2vw,26px)/1.4 var(--disp);color:var(--ivory)}
+.opts{position:relative;display:grid;gap:10px}
+.opt{position:relative;display:flex;align-items:center;gap:12px;width:100%;min-height:54px;padding:0 18px;border-radius:14px;border:1px solid var(--line2);background:rgba(255,255,255,.035);text-align:right;font:700 16px var(--body);color:var(--ink);overflow:hidden;transition:border-color .2s,background .2s,transform .2s}
+.opt:hover:not([disabled]){border-color:var(--gold);background:rgba(212,174,98,.08)}
+.opt:active:not([disabled]){transform:scale(.98)}
+.opt[disabled]{cursor:default}
+.opt .bar{position:absolute;inset:0 0 0 auto;width:0;background:linear-gradient(270deg,rgba(212,174,98,.30),rgba(212,174,98,.12));transition:width 1s cubic-bezier(.2,.8,.2,1)}
+.opt.mine{border-color:var(--gold)}
+.opt.mine .bar{background:linear-gradient(270deg,rgba(246,220,155,.5),rgba(212,174,98,.22))}
+.opt .lb{position:relative;flex:1}
+.opt .pc{position:relative;font:800 16px var(--disp);color:var(--gold2);direction:ltr;opacity:0;transition:opacity .4s .3s}
+.voted .opt .pc{opacity:1}
+.opt .ck{position:relative;width:22px;height:22px;border-radius:50%;border:2px solid var(--line2);flex:none;display:grid;place-items:center}
+.opt.mine .ck{background:var(--gold);border-color:var(--gold)}
+.opt.mine .ck::after{content:'';width:9px;height:5px;border:solid #1b1407;border-width:0 0 2.5px 2.5px;transform:rotate(-45deg) translate(1px,-1px)}
+.fnote{position:relative;margin:14px 0 0;color:var(--mut);font-size:13px}
+.fld{position:relative;display:block;margin-bottom:12px}
+.fld span{display:block;font-size:13px;font-weight:700;color:var(--mut);margin-bottom:6px}
+.fld input,.fld textarea{width:100%;border-radius:14px;border:1px solid var(--line2);background:rgba(0,0,0,.25);color:var(--ink);font:500 15px/1.6 var(--body);padding:12px 14px;resize:vertical;transition:border-color .2s,box-shadow .2s}
+.fld input:focus,.fld textarea:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(212,174,98,.15)}
+.fld .cnt{position:absolute;bottom:10px;left:12px;font-style:normal;font-size:11.5px;color:var(--dim);direction:ltr}
+#askF .btn{width:100%;margin-top:4px}
+.sent{position:relative;text-align:center;padding:26px 10px 8px}
+.sent .ok{display:grid;place-items:center;width:64px;height:64px;margin:0 auto 14px;border-radius:50%;background:var(--gold-grad);box-shadow:0 0 0 10px rgba(212,174,98,.12);animation:okpop .5s cubic-bezier(.3,1.6,.5,1)}
+@keyframes okpop{from{transform:scale(.4);opacity:0}}
+.sent b{display:block;font:800 22px var(--disp);color:var(--ivory)}
+.sent p{color:var(--mut);margin:6px 0 16px}
 .empty{padding:50px 20px;text-align:center;color:var(--mut);border:1px dashed var(--line2);border-radius:var(--r)}
 
 /* ===== عن البرنامج ===== */
@@ -241,6 +279,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
     <nav class="links" aria-label="الأقسام">
       <a href="#watch">شاهد الآن</a>
       <a href="#top5">الأكثر مشاهدة</a>
+      <a href="#fans">صوت الجمهور</a>
       <a href="#all">كل الحلقات</a>
       <a href="#about">عن البرنامج</a>
     </nav>
@@ -304,6 +343,28 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
   <section class="block wrap" id="top5" hidden>
     <div class="sh rv"><div class="t"><small>التشكيلة الأساسية</small><h2>الأكثر مشاهدة</h2></div></div>
     <div class="top5 rv" id="t5"></div>
+  </section>
+
+  <section class="block wrap" id="fans">
+    <div class="sh rv"><div class="t"><small>صوت الجمهور</small><h2>شارك في المنصّة</h2></div></div>
+    <div class="fans">
+      <article class="fcard poll rv" aria-labelledby="pollQ">
+        <div class="ftag"><span class="dot"></span>تصويت الحلقة</div>
+        <h3 id="pollQ">—</h3>
+        <div class="opts" id="pollOpts" role="group" aria-labelledby="pollQ"></div>
+        <p class="fnote" id="pollNote"></p>
+      </article>
+      <article class="fcard ask rv" aria-labelledby="askH">
+        <div class="ftag"><span class="dot"></span>اسأل تركي</div>
+        <h3 id="askH">عندك سؤال أو رأي للحلقة الجاية؟</h3>
+        <form id="askF" novalidate>
+          <label class="fld"><span>اسمك</span><input id="askN" maxlength="40" autocomplete="name" placeholder="مثلاً: أبو فهد"></label>
+          <label class="fld"><span>سؤالك</span><textarea id="askT" maxlength="280" rows="4" required placeholder="اكتب سؤالك لتركي العجمة…"></textarea><i class="cnt" id="askC">0 / 280</i></label>
+          <button class="btn gold" id="askB" type="submit"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4z"/></svg>ابعت السؤال</button>
+        </form>
+        <div class="sent" id="askOk" hidden><span class="ok"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#1b1407" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg></span><b>وصل سؤالك</b><p>أفضل الأسئلة ممكن تتطرح في الحلقة الجاية.</p><button class="chip" id="askAgain" type="button">ابعت سؤال تاني</button></div>
+      </article>
+    </div>
   </section>
 
   <section class="block wrap" id="all">
@@ -449,7 +510,6 @@ function mark() {
   $('ytl').href = `https://www.youtube.com/watch?v=${encodeURIComponent(e.id)}` + (st.data.playlist ? `&list=${st.data.playlist}` : '');
   $('ph').style.backgroundImage = `url('${thumb(e.id, 'maxresdefault')}'),url('${thumb(e.id, 'hq720')}')`;
   $('prev').disabled = st.cur === 0; $('next').disabled = st.cur === N - 1;
-  $('prev').style.opacity = st.cur === 0 ? .4 : 1; $('next').style.opacity = st.cur === N - 1 ? .4 : 1;
   try { history.replaceState(null, '', `#e${e.no}`); } catch (_) {}
 }
 
@@ -504,6 +564,7 @@ function grid() {
 
 // ===== الأحداث =====
 $('ql').addEventListener('click', (ev) => { const b = ev.target.closest('.qi'); if (b) select(+b.dataset.i, 0, true); });
+document.querySelector('.acts').addEventListener('click', (ev) => { const c = ev.target.closest('.chip'); if (!c || c.id === 'auto' || c.disabled) return; document.querySelectorAll('.acts .chip').forEach((x) => x.classList.toggle('picked', x === c)); });
 $('prev').onclick = () => select(st.cur - 1, 0, true);
 $('next').onclick = () => select(st.cur + 1, 0, true);
 $('ph').onclick = () => { if (st.live) select(st.cur, st.startAt || 0, true); else toast('المشغّل بيحمّل…'); };
@@ -597,7 +658,7 @@ const sfx = (() => {
   return api;
 })();
 {
-  const HOVER = '.btn,.chip,.qi,.ep,.tc,.links a,.logo,.snd,.ph,.find input';
+  const HOVER = '.btn,.chip,.qi,.ep,.tc,.links a,.logo,.snd,.ph,.find input,.opt:not([disabled])';
   const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
   const sndBtn = $('snd'); sndBtn.setAttribute('aria-pressed', sfx.get());
   ['pointerdown', 'keydown'].forEach((e) => addEventListener(e, () => sfx.unlock(), { once: true, capture: true }));
@@ -608,7 +669,7 @@ const sfx = (() => {
   document.addEventListener('click', (ev) => {
     const t = ev.target;
     if (t.closest('#snd')) return;
-    if (t.closest('.qi,.ep,.tc,#playLatest,.ph')) sfx('select');
+    if (t.closest('.qi,.ep,.tc,#playLatest,.ph,.opt:not([disabled])')) sfx('select');
     else if (t.closest('#auto')) sfx('toggle', st.auto);
     else if (t.closest('[data-sort],#moreBtn')) sfx('open');
     else if (t.closest('.btn,.chip,.links a,.logo')) sfx('click');
@@ -616,6 +677,71 @@ const sfx = (() => {
   $('q').addEventListener('focus', () => sfx('open'));
   sndBtn.onclick = () => { const v = !sfx.get(); sfx.set(v); sndBtn.setAttribute('aria-pressed', v); if (v) { sfx.unlock(); sfx('toggle', true); } toast(v ? 'أصوات الصفحة شغالة' : 'أصوات الصفحة مقفولة'); };
 }
+
+// ===== صوت الجمهور: تصويت + اسأل تركي =====
+// الإجابات بتتبعت لـ Google Forms، والنتايج بتتقري من الشيت (منشور CSV). الإعدادات كلها في fans.json
+(() => {
+  const POLL_KEY = 'mnassa-vote-', fdata = (o) => { const f = new URLSearchParams(); Object.entries(o).forEach(([k, v]) => k && f.append(k, v)); return f; };
+  const send = (action, body) => fetch(action, { method: 'POST', mode: 'no-cors', body: fdata(body) });
+  const csv = (t) => { const rows = [[]]; let cell = '', q = false; for (let i = 0; i < t.length; i++) { const c = t[i];
+      if (q) { if (c === '"') { if (t[i + 1] === '"') { cell += '"'; i++; } else q = false; } else cell += c; }
+      else if (c === '"') q = true; else if (c === ',') { rows[rows.length - 1].push(cell); cell = ''; }
+      else if (c === '\n') { rows[rows.length - 1].push(cell); rows.push([]); cell = ''; } else if (c !== '\r') cell += c; }
+    rows[rows.length - 1].push(cell); return rows; };
+
+  function poll(cfg) {
+    const P = cfg.poll || {}, opts = P.options || [];
+    if (!P.question || !opts.length) { $('pollQ').textContent = 'التصويت الجاي قريب'; return; }
+    $('pollQ').textContent = P.question;
+    const mineKey = POLL_KEY + P.id; let mine = null; try { mine = localStorage.getItem(mineKey); } catch (_) {}
+    const box = $('pollOpts'); box.textContent = '';
+    const btns = opts.map((o) => { const b = el('button', 'opt'); b.type = 'button'; b.dataset.o = o;
+      b.append(el('span', 'bar'), el('span', 'ck'), el('span', 'lb'), el('span', 'pc')); b.querySelector('.lb').textContent = o; box.appendChild(b); return b; });
+    let counts = null;
+    const paint = () => {
+      const voted = mine !== null; box.classList.toggle('voted', voted);
+      const c = Object.assign({}, counts || {}); if (voted && !(counts && counts.__mineIn)) c[mine] = (c[mine] || 0) + 1;
+      const total = opts.reduce((a, o) => a + (c[o] || 0), 0);
+      btns.forEach((b) => { const o = b.dataset.o, n = c[o] || 0, pct = total ? Math.round(n / total * 100) : 0;
+        b.disabled = voted; b.classList.toggle('mine', o === mine); b.setAttribute('aria-pressed', o === mine);
+        const show = voted && !!counts; b.querySelector('.bar').style.width = show ? pct + '%' : (o === mine ? '100%' : '0'); b.querySelector('.pc').textContent = show ? pct + '%' : ''; });
+      $('pollNote').textContent = !P.action ? 'التصويت هيفتح قريب' : voted ? (counts ? `${fmtAr(total)} صوت لحد دلوقتي` : 'صوتك وصل، والنتيجة هتظهر أول بأول') : 'اختار إجابة واحدة، والنتيجة هتظهرلك على طول';
+    };
+    const load = () => { if (!P.results) return Promise.resolve();
+      return fetch(P.results + (P.results.includes('?') ? '&' : '?') + 't=' + Date.now()).then((r) => r.ok ? r.text() : '').then((t) => {
+        if (!t) return; const rows = csv(t), h = rows.shift() || [];
+        const ip = h.findIndex((x) => /poll|التصويت|رقم/i.test(x)), ic = h.findIndex((x) => /choice|اختيار|الإجابة/i.test(x));
+        const c = {}; rows.forEach((r) => { if (ip >= 0 && r[ip] !== String(P.id)) return; const v = (r[ic >= 0 ? ic : r.length - 1] || '').trim(); if (v) c[v] = (c[v] || 0) + 1; });
+        counts = c; if (mine !== null) counts.__mineIn = !!localStorage.getItem(mineKey + '-synced'); paint();
+      }).catch(() => {}); };
+    box.addEventListener('click', (ev) => {
+      const b = ev.target.closest('.opt'); if (!b || mine !== null) return;
+      if (!P.action) { toast('التصويت هيفتح قريب'); return; }
+      mine = b.dataset.o; try { localStorage.setItem(mineKey, mine); } catch (_) {}
+      paint(); toast('صوتك اتسجّل');
+      if (P.action) send(P.action, { [P.fields.poll]: P.id, [P.fields.choice]: mine }).then(() => setTimeout(() => { try { localStorage.setItem(mineKey + '-synced', '1'); } catch (_) {} load(); }, 2500)).catch(() => {});
+    });
+    paint(); load();
+  }
+
+  function ask(cfg) {
+    const A = cfg.ask || {}, T = $('askT');
+    T.addEventListener('input', () => { $('askC').textContent = `${T.value.length} / 280`; });
+    $('askF').addEventListener('submit', async (ev) => {
+      ev.preventDefault(); const text = T.value.trim();
+      if (text.length < 5) { toast('اكتب سؤالك الأول'); T.focus(); return; }
+      if (!A.action) { toast('استقبال الأسئلة هيشتغل قريب'); return; }
+      const b = $('askB'); b.disabled = true;
+      try { await send(A.action, { [A.fields.name]: $('askN').value.trim(), [A.fields.text]: text, [A.fields.episode || '']: st.eps[0] ? st.eps[0].no : '' });
+        $('askF').hidden = true; $('askOk').hidden = false; sfx('toggle', true); T.value = ''; $('askC').textContent = '0 / 280';
+      } catch (_) { toast('مقدرناش نبعت دلوقتي، جرّب تاني'); }
+      b.disabled = false;
+    });
+    $('askAgain').onclick = () => { $('askOk').hidden = true; $('askF').hidden = false; T.focus(); };
+  }
+
+  fetch('fans.json?' + Date.now()).then((r) => r.ok ? r.json() : {}).catch(() => ({})).then((cfg) => { poll(cfg); ask(cfg); });
+})();
 
 fetch('episodes.json?' + Date.now()).then((r) => r.ok ? r.json() : null).catch(() => null).then((j) => boot(j && j.episodes && j.episodes.length ? j : FALLBACK));
 }
