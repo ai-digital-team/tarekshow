@@ -11,7 +11,8 @@ import re
 import shutil
 
 BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-SITE = 'https://ai-digital-team.github.io/almanassa/'
+SITE = 'https://ai-digital-team.github.io/almanassa/site/'
+OUT = os.path.join(BASE, 'site')  # الموقع منفصل عن الصفحة الأصلية
 SHOW = 'المنصّة مع تركي العجمة'
 DESC = 'كل حلقات برنامج المنصّة مع تركي العجمة في موقع واحد، تُشاهد من القناة الرسمية على يوتيوب.'
 ABOUT = 'برنامج رياضي سعودي يقدّمه تركي العجمة: نقاش مباشر وصريح في أحداث كرة القدم، وضيوف من قلب الملعب والإدارة والإعلام.'
@@ -308,7 +309,7 @@ def about_page():
 
 
 def notfound_page():
-    r = '/almanassa/'
+    r = '/almanassa/site/'
     body = f'''<section class="wrap nf"><div><b>٤٠٤</b><h1 style="font:800 26px var(--disp);color:var(--ivory);margin:14px 0 8px">الصفحة غير موجودة</h1>
     <p style="color:var(--mut);margin:0 0 22px">ربما نُقلت الحلقة أو كُتب الرابط بشكل غير صحيح.</p>
     <div class="cta" style="justify-content:center"><a class="btn gold" href="{r}">الرئيسية</a><a class="btn ghost" href="{r}episodes/">كل الحلقات</a></div></div></section>'''
@@ -317,7 +318,7 @@ def notfound_page():
 
 
 def write(rel, text):
-    p = os.path.join(BASE, rel)
+    p = os.path.join(OUT, rel)
     os.makedirs(os.path.dirname(p), exist_ok=True)
     with open(p, 'w', encoding='utf-8') as f:
         f.write(text)
@@ -331,8 +332,12 @@ def main():
     write('episodes/index.html', episodes_page())
     write('fans/index.html', fans_page())
     write('about/index.html', about_page())
-    write('404.html', notfound_page())
-    edir = os.path.join(BASE, 'e')
+    # نسخ البيانات والصور داخل مجلد الموقع
+    for f in ('episodes.json', 'fans.json'):
+        shutil.copy(os.path.join(BASE, f), os.path.join(OUT, f))
+    for f in ('poster.jpg', 'logo.png', 'icon.svg', 'og.jpg'):
+        shutil.copy(os.path.join(BASE, 'assets', f), os.path.join(OUT, 'assets', f))
+    edir = os.path.join(OUT, 'e')
     if os.path.isdir(edir):
         shutil.rmtree(edir)
     for e in eps:
@@ -341,7 +346,6 @@ def main():
     urls = [SITE, SITE + 'episodes/', SITE + 'fans/', SITE + 'about/'] + [f'{SITE}e/{e["pos"]}/' for e in eps]
     write('sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
           + ''.join(f'  <url><loc>{u}</loc></url>\n' for u in urls) + '</urlset>\n')
-    write('robots.txt', f'User-agent: *\nAllow: /\nSitemap: {SITE}sitemap.xml\n')
     print(f'built {len(eps)} episode pages + 5 pages')
 
 

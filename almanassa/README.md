@@ -9,8 +9,8 @@
 
 لينك حلقة معيّنة: `#e98`، ومن دقيقة معيّنة: `#e98-t600`.
 
-## الموقع (عدة صفحات)
-- الصفحات تُبنى من `episodes.json` بالأمر: `python3 tools/build.py`
-- الرئيسية، `episodes/` كل الحلقات، `e/<رقم>/` صفحة لكل حلقة (برابط مشاركة وصورة خاصة)، `fans/` صوت الجمهور، `about/` عن البرنامج.
-- التصميم في `assets/site.css` والسكربت في `assets/app.js`.
-- التحديث التلقائي يحدّث الحلقات ثم يعيد بناء الصفحات.
+## الموقع (عدة صفحات): منفصل عن الصفحة الأصلية
+- الصفحة الأصلية (صفحة واحدة): `index.html` على الرابط https://ai-digital-team.github.io/almanassa/
+- الموقع متعدد الصفحات داخل مجلد `site/` على الرابط https://ai-digital-team.github.io/almanassa/site/
+- يُبنى من `episodes.json` بالأمر: `python3 tools/build.py`
+- التصميم والسكربت في `site/assets/site.css` و `site/assets/app.js`.
